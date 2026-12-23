@@ -115,7 +115,10 @@ async function getReply(message, history) {
 const SAMPLES = [
   [/person|human|agent|someone/i, 'Of course! Tell me your question first, and I’ll pass it along. That way you won’t have to repeat yourself.'],
   [/sign|log ?in|password|email|account/i, 'Let’s get you back in. Check your inbox for a confirmation email, and look in spam too. If it isn’t there, I can help you request a new one.'],
-  [/app|make|build|product/i, 'Our first app is taking shape! It’s coming soon, and you’ll be able to preview it right on the WebHub Apps site.'],
+  [/webhub hire|\bhire\b/i, 'WebHub Hire connects people and employers through practical skills. You can preview it under Our Apps.'],
+  [/master api/i, 'WebHub Master API helps developers organize API keys and build .env files. You can preview it under Our Apps.'],
+  [/star project/i, 'The Star Project combines digital advocacy with a community feed celebrating acts of kindness. You can preview it under Our Apps.'],
+  [/app|make|build|product|coming soon/i, 'WebHub Hire, WebHub Master API and The Star Project are in development. Visit Our Apps to explore each one.'],
   [/bill|pay|refund|charge|price|cost/i, 'I can help with that. Which purchase is it about?'],
   [/thank|great|awesome|cool|love/i, 'Aw, thank you! That made me glow.'],
   [/^(hi|hey|hello|hola)\b/i, 'Hi there! I’m Boreallis. How can I help you today?'],

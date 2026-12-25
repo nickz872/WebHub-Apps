@@ -13,6 +13,7 @@ button:hover{border-color:#aaf;filter:brightness(1.18)}
 :focus-visible{outline:2px solid #4ee9ff;outline-offset:3px}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* --m gap to the screen edge, --c center of the profile circle from the corner, --s height of her stage */
+:host(.over-team) #wrap:not(.open){visibility:hidden;pointer-events:none}
 #wrap{--m:12px;--c:66px;--s:190px;--k:.56;--w:min(390px,100vw - 2*var(--m));--h:min(640px,var(--vh,100dvh) - 2*var(--m));
 position:fixed;right:0;bottom:var(--kb,0px);width:0;height:0;z-index:2147483000;color:#f7f8ff;font:16px/1.5 Jakarta,"Plus Jakarta Sans",system-ui,sans-serif}
 @media(min-width:700px){#wrap{--m:24px;--c:78px}}
@@ -99,6 +100,11 @@ form button{flex:none;width:48px;height:48px;display:grid;place-items:center;pad
 <div id="badge" class="new" aria-hidden="true"><svg viewBox="0 0 36 34"><path d="M18 2C8.600 2 2 7.800 2 15.500c0 4.200 2 7.800 5.300 10.200L6 32l7.600-3.600c1.400.3 2.900.5 4.400.5 9.400 0 16-5.800 16-13.400S27.400 2 18 2Z"/></svg><b>1</b><span><i></i><i></i><i></i></span></div>
 </div>`;
 document.body.append(host);
+// Never cover the profile picker or a card's close button.
+const team = document.getElementById('team');
+if (team) new IntersectionObserver(([entry]) => {
+  host.classList.toggle('over-team',entry.isIntersecting);
+}, {rootMargin:'-65% 0px 0px 0px'}).observe(team);
 
 /* ============================================================
    CONNECT YOUR BACKEND HERE

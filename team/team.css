@@ -1,141 +1,90 @@
-@font-face {
-  font-family: Jakarta;
-  src: url(/assets/font.woff2);
-  font-weight: 200 800;
-  font-display: swap;
-}
-:root {
-  color-scheme: dark;
-  --ink: #f7f8ff;
+#team {
   --soft: #c3c7e0;
   --cyan: #66eaff;
   --grad: linear-gradient(110deg, #1f6fe8, #6457fb 57%, #8f3fe8);
+  padding: clamp(32px, 6svh, 80px) 0;
+  background: radial-gradient(ellipse at 50% 50%, #32136855, transparent 70%);
+  text-align: center;
 }
-* {
-  box-sizing: border-box;
-  min-width: 0;
+#team-title {
+  margin: 0 0 24px;
 }
-html,
-body {
-  height: 100%;
-}
-body {
-  margin: 0;
-  background: #03040c;
-  color: var(--ink);
+.team-carousel {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   font:
     500 16px/1.55 Jakarta,
     system-ui,
     sans-serif;
-  overflow-x: clip;
+  text-align: left;
+  border-radius: 24px;
 }
-h1,
-h2,
-h3,
-p,
-blockquote {
-  margin: 0;
+.team-carousel * {
+  min-width: 0;
 }
-button {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-:focus-visible {
+.team-carousel :focus-visible {
   outline: 3px solid var(--cyan);
   outline-offset: 3px;
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+.team-carousel button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
 }
-#sky {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+:where(.card) p {
+  color: inherit;
+  line-height: inherit;
+  font-size: inherit;
+}
+.txt p {
+  margin: 0;
+}
+#team .by {
+  color: var(--soft);
+  font-size: 15px;
+}
+#team .role {
+  line-height: 1.35;
 }
 #universe {
-  position: fixed;
-  inset: 0;
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 100%;
-  height: 100%;
-  z-index: 9;
+  height: var(--stage-height);
+  z-index: 50;
   pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 9% 91%, transparent);
 }
-main {
-  height: 100%;
-  min-height: 600px;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  overflow: clip;
+#say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  flex-wrap: wrap;
-  padding: 16px max(5vw, 16px) 6px;
-}
-.brand {
-  color: inherit;
-  text-decoration: none;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 19px;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-}
-.brand img {
-  width: 36px;
-}
-.brand span {
-  font-weight: 500;
-}
-h1 {
-  font-size: clamp(23px, 3.4vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -0.045em;
-  font-weight: 750;
-  background: linear-gradient(100deg, #4ee9ff, #629aff 35%, #aa80ff 68%, #f28bfa);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  padding: 0 0.08em 3px 0;
-}
-@media (max-width: 700px) {
-  main {
-    min-height: 700px;
+@media (max-width: 805px) {
+  #team {
+    --card-area: clamp(490px, 62svh, 640px);
   }
-  header {
-    flex-wrap: nowrap;
-    justify-content: center;
-    padding-top: 10px;
-  }
-  .brand div {
-    display: none;
-  }
-  h1 {
-    font-size: min(5.5vw, 30px);
-    white-space: nowrap;
-  }
-  header {
-    gap: 6px;
+  #team .team-carousel {
+    margin-inline: -5vw;
   }
 }
-
+@media (min-width: 730px) and (max-width: 805px) {
+  #team {
+    --card-area: 460px;
+  }
+}
+@media (max-width: 380px) {
+  #team {
+    --card-area: 465px;
+  }
+}
 #stage {
   position: relative;
+  height: var(--card-area, clamp(410px, 59svh, 620px));
   container-type: size;
   perspective: 1500px;
   touch-action: pan-y;
@@ -198,7 +147,7 @@ h1 {
   grid-template-columns: 0.85fr 1fr;
   align-items: center;
 }
-.art {
+.portrait {
   position: relative;
   height: 100%;
   display: grid;
@@ -299,13 +248,14 @@ h1 {
 .ring.b {
   transform: rotate(28deg) scaleY(0.4);
 }
+#team:not(.in-view) .ring,
 .card:not(.on) .ring {
   animation-play-state: paused;
 }
 .interactive .card:not(.on) .txt {
   opacity: 0;
 }
-.interactive .card:not(.on) .art {
+.interactive .card:not(.on) .portrait {
   position: absolute;
   inset: 0;
 }
@@ -324,7 +274,8 @@ h1 {
   gap: 8px;
   justify-items: start;
 }
-h2 {
+.card h3 {
+  margin: 0;
   font-size: clamp(32px, 4.6cqw, 54px);
   line-height: 1.05;
   letter-spacing: -0.05em;
@@ -411,7 +362,7 @@ blockquote {
     text-align: center;
     gap: 5px;
   }
-  h2 {
+  .card h3 {
     font-size: clamp(30px, 7cqw, 44px);
   }
   blockquote {
@@ -456,6 +407,7 @@ blockquote {
 }
 .chip svg {
   position: absolute;
+  width: 100%;
   inset: 0;
   transform: rotate(-90deg);
   fill: none;
@@ -507,7 +459,7 @@ blockquote {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-small {
+.nav small {
   max-width: 520px;
   font-size: 13px;
   color: #a9aecb;
@@ -530,30 +482,13 @@ small {
   }
 }
 
-.home {
-  font-size: 14px;
-  text-decoration: none;
-  color: var(--soft);
-  border: 1px solid #ffffff33;
-  padding: 10px 18px;
-  border-radius: 50px;
-  background: #ffffff08;
-}
-.home:hover,
 .go button:hover,
 .open:hover,
 .close:hover {
   filter: brightness(1.18);
   border-color: var(--cyan);
 }
-header {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-}
-.home {
-  justify-self: end;
-}
-#nicolas h2 span {
+#nicolas h3 span {
   display: block;
   font-size: 0.85em;
   margin-top: 4px;
@@ -577,16 +512,6 @@ header {
   font-size: 15px;
 }
 @media (max-width: 900px) {
-  header {
-    gap: 8px;
-    padding-inline: 4vw;
-  }
-  .brand div {
-    display: none;
-  }
-  h1 {
-    font-size: clamp(21px, 5vw, 32px);
-  }
   .chip {
     width: clamp(35px, 11vw, 46px);
     height: clamp(35px, 11vw, 46px);
@@ -598,35 +523,14 @@ header {
   .chips {
     gap: clamp(5px, 1.5vw, 12px);
   }
-  .home {
-    font-size: 13px;
-    padding: 10px 12px;
-  }
 }
 @media (max-width: 600px) {
-  main {
-    min-height: 735px;
-  }
-  header {
-    grid-template-columns: auto 1fr auto;
-  }
-  h1 {
-    font-size: clamp(17px, 4.85vw, 26px);
-    justify-self: start;
-  }
-  .home {
-    font-size: 12px;
-    padding: 9px;
-  }
-  .brand img {
-    width: 30px;
-  }
-  small {
+  .nav small {
     font-size: 12px;
   }
 }
 @container (max-width:700px) or (max-aspect-ratio:1/1) {
-  .art {
+  .portrait {
     min-height: 0;
   }
   .sys {
@@ -637,7 +541,7 @@ header {
   .txt {
     padding: 0 clamp(14px, 5cqw, 26px) 24px;
   }
-  h2 {
+  .card h3 {
     font-size: clamp(25px, 7.5cqw, 44px);
   }
   .role {
@@ -659,43 +563,35 @@ header {
   .front {
     grid-template-columns: 0.72fr 1fr;
   }
-  h2 {
+  .card h3 {
     font-size: 4cqw;
   }
   .txt {
     padding-right: 24px;
   }
 }
-@media (max-height: 700px) and (min-width: 701px) {
-  main {
-    min-height: 690px;
-  }
-}
-html:not(.interactive) main {
+#team:not(.interactive) #stage {
   height: auto;
-  display: block;
-}
-html:not(.interactive) #stage {
   container-type: normal;
   perspective: none;
   user-select: text;
   cursor: auto;
 }
-html:not(.interactive) .card {
+#team:not(.interactive) .card {
   position: static;
   width: min(92%, 740px);
   height: auto;
   margin: 32px auto;
 }
-html:not(.interactive) .face {
+#team:not(.interactive) .face {
   position: static;
   transform: none;
   display: block;
   padding: 22px;
 }
-html:not(.interactive) :is(.nav, .art, .open, .close, .role, .by, blockquote) {
+#team:not(.interactive) :is(.nav, .portrait, .open, .close, .role, .by, blockquote) {
   display: none;
 }
-html:not(.interactive) .txt {
+#team:not(.interactive) .txt {
   padding: 0;
 }

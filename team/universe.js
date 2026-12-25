@@ -76,12 +76,7 @@ void main(){
     gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0)
     for (const k of ['uZ', 'uC', 'uK', 'uP', 'uT']) U[k] = gl.getUniformLocation(pr, k)
   }
-  try {
-    setup()
-  } catch (e) {
-    console.error(e)
-    gl = null
-  }
+  let initialized = false
   cv.addEventListener('webglcontextlost', (e) => {
     e.preventDefault()
     if (run) run.end()
@@ -94,8 +89,8 @@ void main(){
     }
   })
   const draw = (p, o) => {
-    const W = innerWidth,
-      H = innerHeight,
+    const W = cv.clientWidth,
+      H = cv.clientHeight,
       k = 465 / (Math.hypot(W, H) / 2)
     gl.viewport(0, 0, cv.width, cv.height)
     gl.uniform2f(U.uZ, W * k, H * k)
@@ -106,8 +101,8 @@ void main(){
     gl.drawArrays(gl.TRIANGLES, 0, 3)
   }
   const size = () => {
-    const W = innerWidth,
-      H = innerHeight,
+    const W = cv.clientWidth,
+      H = cv.clientHeight,
       d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.1e6 / (W * H)))
     cv.width = Math.round(W * d)
     cv.height = Math.round(H * d)
@@ -121,6 +116,14 @@ void main(){
     },
     play(o) {
       if (run) run.end()
+      if (!initialized && !still.matches) {
+        initialized = true
+        try {
+          setup()
+        } catch {
+          gl = null
+        }
+      }
       if (!gl || gl.isContextLost() || still.matches || o.pace === 'off') {
         o.swap()
         return Promise.resolve()
@@ -140,8 +143,8 @@ void main(){
           }
           done()
         }
-        size()
         cv.hidden = false
+        size()
         draw(0, o)
         const tick = (t) => {
           if (run !== me) return

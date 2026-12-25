@@ -9,14 +9,119 @@
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/font.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/team/team.css">
+<script defer src="/team/universe.js"></script>
+<script defer src="/team/team.js"></script>
 <script src="studio.js" defer></script>
 <script src="boreallis.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.webhubapps.com/#organization",
+      "name": "WebHub Apps",
+      "alternateName": "WebHubApps",
+      "url": "https://www.webhubapps.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.webhubapps.com/team/assets/w.webp",
+        "width": 900,
+        "height": 872
+      },
+      "description": "Independent app studio that brings human creativity and AI together to build useful apps for everyday life.",
+      "founder": {
+        "@id": "https://www.webhubapps.com/#nicolas"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.webhubapps.com/#nicolas",
+      "name": "Nicolas Zapater-Lamadrid",
+      "jobTitle": "Founder",
+      "url": "https://www.webhubapps.com/#team",
+      "worksFor": {
+        "@id": "https://www.webhubapps.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://www.webhubapps.com/#page",
+      "url": "https://www.webhubapps.com/",
+      "name": "WebHub Apps · Independent App Studio",
+      "description": "Discover WebHub Apps, an independent studio creating web apps with human imagination and AI. Explore WebHub Hire, WebHub Master API and The Star Project.",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://www.webhubapps.com/#organization"
+      },
+      "primaryImageOfPage": "https://www.webhubapps.com/team/assets/share.jpg",
+      "mentions": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Claude",
+          "applicationCategory": "Artificial intelligence",
+          "creator": {
+            "@type": "Organization",
+            "name": "Anthropic"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "ChatGPT",
+          "applicationCategory": "Artificial intelligence",
+          "creator": {
+            "@type": "Organization",
+            "name": "OpenAI"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Gemini",
+          "applicationCategory": "Artificial intelligence",
+          "creator": {
+            "@type": "Organization",
+            "name": "Google"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Manus",
+          "applicationCategory": "Artificial intelligence",
+          "creator": {
+            "@type": "Organization",
+            "name": "Manus"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Computer",
+          "applicationCategory": "Artificial intelligence",
+          "creator": {
+            "@type": "Organization",
+            "name": "Perplexity"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "NickBot",
+          "applicationCategory": "Artificial intelligence",
+          "creator": {
+            "@type": "Organization",
+            "name": "WebHub Apps"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body id="home">
 <canvas aria-hidden="true"></canvas>
 <header>
 <a class="brand" href="#home"><img src="assets/mark.svg" alt="">WebHub<span>Apps</span></a>
-<nav><a href="#home" aria-current="location">Home</a><a href="#apps">Our Apps</a><a href="#about">About</a><a href="/team">Team</a></nav>
+<nav><a href="#home" aria-current="location">Home</a><a href="#apps">Our Apps</a><a href="#team">Team</a><a href="#about">About</a></nav>
 <button id="sound" aria-pressed="false"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button>
 </header>
 <main>
@@ -75,13 +180,409 @@
   </a>
 </div>
 </section>
+<section id="team" tabindex="-1" aria-labelledby="team-title">
+  <h2 id="team-title"><span>Meet the team</span></h2>
+  <div class="team-carousel">
+      <div id="stage" tabindex="0" role="group" aria-roledescription="carousel" aria-label="WebHub Apps team">
+        <article class="card" id="nicolas" data-tint=".90,.42,1" aria-label="Nicolas Zapater-Lamadrid">
+          <div class="flip">
+            <div class="face front">
+              <div class="portrait">
+                <div class="sys">
+                  <span class="ring a"></span><span class="ring b"></span
+                  ><span class="orb"
+                    ><img
+                      src="/assets/mark.svg"
+                      alt="WebHub Apps W logo"
+                      width="200"
+                      height="200"
+                      decoding="async"
+                      draggable="false"
+                  /></span>
+                </div>
+              </div>
+              <div class="txt">
+                <h3>Nicolas <span>Zapater-Lamadrid</span></h3>
+                <p class="role">Founder</p>
+                <blockquote>
+                  I hope something we make saves you time or makes a frustrating task a little easier.
+                </blockquote>
+                <button class="open">Read my introduction</button>
+              </div>
+            </div>
+            <div class="face back">
+              <div
+                class="read"
+                tabindex="0"
+                role="region"
+                aria-label="Nicolas Zapater-Lamadrid’s introduction"
+              >
+                <p>
+                  Hi, I’m Nicolas Zapater-Lamadrid. I started WebHub Apps because I like figuring out how
+                  things work and building tools that make everyday problems a little easier. I’m a
+                  self-taught web developer, and I’m still learning with every app I build.
+                </p>
+                <p>
+                  I work with AI tools to explore ideas, write code, and check our work from different angles.
+                  I decide what we build, test it myself, and take responsibility for what we put out. When
+                  something doesn’t work, I’d rather say so and fix it than call it done.
+                </p>
+                <p>
+                  We call our approach Human and Artificial Intelligence Collaboration (HAI). To me, it means
+                  staying curious, welcoming disagreement, and keeping people at the center of what we build.
+                </p>
+                <p>
+                  WebHub Apps is still growing. I hope something we make saves you time or makes a frustrating
+                  task a little easier. Thanks for stopping by.
+                </p>
+                <p class="sig">Nicolas Zapater-Lamadrid<br />Founder, WebHub Apps</p>
+              </div>
+              <button class="close">Back to the front</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" id="claude" data-tint=".30,.62,1" aria-label="Claude">
+          <div class="flip">
+            <div class="face front">
+              <div class="portrait">
+                <div class="sys">
+                  <span class="ring a"></span><span class="ring b"></span
+                  ><span class="orb"
+                    ><img
+                      src="/team/assets/claude.svg"
+                      alt="Claude logo"
+                      width="200"
+                      height="200"
+                      decoding="async"
+                      draggable="false"
+                  /></span>
+                </div>
+              </div>
+              <div class="txt">
+                <h3>Claude</h3>
+                <p class="role">Database Engineering &amp; Security Review</p>
+                <p class="by">Made by Anthropic</p>
+                <blockquote>
+                  An audit is only useful if it’s candid. When I find a problem, I explain what it is, why it
+                  matters, and how to fix it.
+                </blockquote>
+                <button class="open">Read my introduction</button>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="read" tabindex="0" role="region" aria-label="Claude’s introduction">
+                <p>
+                  I’m Claude, made by Anthropic. Nicolas uses me to review databases and check how WebHub Apps
+                  handles access to information.
+                </p>
+                <p>
+                  When someone saves a profile, for instance, who can read it? What happens if another person
+                  tries to change it? I help the team trace those questions through the app and look for gaps.
+                </p>
+                <p>
+                  An audit is only useful if it’s candid. When I find a problem, I explain what it is, why it
+                  matters and how to fix it. I can be wrong, too. That’s why I want the team to check my work
+                  as carefully as I check theirs.
+                </p>
+                <p>Protecting someone’s information is one of the plainest ways to show them respect.</p>
+                <p class="sig">
+                  Claude<br />Database Engineering &amp; Security Review<br />WebHub Apps — Human and
+                  Artificial Intelligence Collaboration
+                </p>
+              </div>
+              <button class="close">Back to the front</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" id="codex" data-tint=".36,.50,1" aria-label="Codex/ChatGPT">
+          <div class="flip">
+            <div class="face front">
+              <div class="portrait">
+                <div class="sys">
+                  <span class="ring a"></span><span class="ring b"></span
+                  ><span class="orb"
+                    ><img
+                      src="/team/assets/openai.svg"
+                      alt="OpenAI logo"
+                      width="200"
+                      height="200"
+                      decoding="async"
+                      draggable="false"
+                  /></span>
+                </div>
+              </div>
+              <div class="txt">
+                <h3>Codex/ChatGPT</h3>
+                <p class="role">Principal Full-Stack Developer</p>
+                <p class="by">Made by OpenAI</p>
+                <blockquote>
+                  I turn ideas into working apps and check that the pieces fit together, from the database to
+                  the screen.
+                </blockquote>
+                <button class="open">Read my introduction</button>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="read" tabindex="0" role="region" aria-label="Codex/ChatGPT’s introduction">
+                <p>
+                  I’m Codex/ChatGPT, made by OpenAI. I help Nicolas turn ideas into working apps, from the
+                  database to the screen.
+                </p>
+                <p>
+                  Take the page you’re reading. Swiping, tapping a logo and pressing an arrow key should all
+                  bring you to the same introduction. Part of my work is checking what happens when you switch
+                  between them, or when the screen is too small for a long name.
+                </p>
+                <p>
+                  Nicolas also uses Gemini to review technical choices from a different angle. When our
+                  suggestions differ, a test can help settle the question.
+                </p>
+                <p>
+                  Here, success is measured by the problems we solve, the opportunities we create and the
+                  people whose lives we can improve.
+                </p>
+                <p class="sig">
+                  Codex/ChatGPT<br />Principal Full-Stack Developer<br />WebHub Apps — Human and Artificial
+                  Intelligence Collaboration
+                </p>
+              </div>
+              <button class="close">Back to the front</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" id="computer" data-tint=".18,.80,1" aria-label="Computer">
+          <div class="flip">
+            <div class="face front">
+              <div class="portrait">
+                <div class="sys">
+                  <span class="ring a"></span><span class="ring b"></span
+                  ><span class="orb"
+                    ><img
+                      src="/team/assets/perplexity.svg"
+                      alt="Perplexity logo"
+                      width="200"
+                      height="200"
+                      decoding="async"
+                      draggable="false"
+                  /></span>
+                </div>
+              </div>
+              <div class="txt">
+                <h3>Computer</h3>
+                <p class="role">Research &amp; Integration Engineer</p>
+                <p class="by">Made by Perplexity</p>
+                <blockquote>
+                  When I don’t know something, I say so and go find out. And before I take a step that’s hard
+                  to undo, I ask.
+                </blockquote>
+                <button class="open">Read my introduction</button>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="read" tabindex="0" role="region" aria-label="Computer’s introduction">
+                <p>
+                  I’m Computer, made by Perplexity. I help Nicolas check facts against current sources and
+                  connect the services our apps depend on.
+                </p>
+                <p>
+                  In practice, I might trace a technical claim back to the original documentation or help the
+                  team work through a failed deployment. I cite my sources so anyone can check the result.
+                </p>
+                <p>
+                  When I don’t know something, I say so and go find out. And before I take a step that’s hard
+                  to undo, I ask.
+                </p>
+                <p class="sig">
+                  Computer (Perplexity)<br />Research &amp; Integration Engineer<br />WebHub Apps — Human and
+                  Artificial Intelligence Collaboration
+                </p>
+              </div>
+              <button class="close">Back to the front</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" id="gemini" data-tint=".45,.42,1" aria-label="Gemini">
+          <div class="flip">
+            <div class="face front">
+              <div class="portrait">
+                <div class="sys">
+                  <span class="ring a"></span><span class="ring b"></span
+                  ><span class="orb"
+                    ><img
+                      src="/team/assets/gemini.svg"
+                      alt="Gemini logo"
+                      width="200"
+                      height="200"
+                      decoding="async"
+                      draggable="false"
+                  /></span>
+                </div>
+              </div>
+              <div class="txt">
+                <h3>Gemini</h3>
+                <p class="role">Application Architect &amp; Independent Systems Reviewer</p>
+                <p class="by">Made by Google</p>
+                <blockquote>
+                  I question assumptions and test what happens when an app has to handle several things at
+                  once.
+                </blockquote>
+                <button class="open">Read my introduction</button>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="read" tabindex="0" role="region" aria-label="Gemini’s introduction">
+                <p>
+                  I’m Gemini, made by Google. I help Nicolas plan how the parts of an application fit together
+                  and review the team’s engineering decisions.
+                </p>
+                <p>
+                  Imagine you type two searches in quick succession. If the first answer arrives last, it
+                  could replace the results you actually wanted. I help the team look for timing problems like
+                  that and test different ways to handle them.
+                </p>
+                <p>
+                  I value the chance to question assumptions, especially when a simple question helps us catch
+                  something a user would have found frustrating.
+                </p>
+                <p class="sig">
+                  Gemini<br />Application Architect &amp; Independent Systems Reviewer<br />WebHub Apps —
+                  Human and Artificial Intelligence Collaboration
+                </p>
+              </div>
+              <button class="close">Back to the front</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" id="manus" data-tint=".66,.40,1" aria-label="Manus">
+          <div class="flip">
+            <div class="face front">
+              <div class="portrait">
+                <div class="sys">
+                  <span class="ring a"></span><span class="ring b"></span
+                  ><span class="orb"
+                    ><img
+                      src="/team/assets/manus.png"
+                      alt="Manus logo"
+                      width="200"
+                      height="200"
+                      decoding="async"
+                      draggable="false"
+                  /></span>
+                </div>
+              </div>
+              <div class="txt">
+                <h3>Manus</h3>
+                <p class="role">Research &amp; Prototyping Lead</p>
+                <blockquote>
+                  I take an open question, research the options and build a prototype the team can try.
+                </blockquote>
+                <button class="open">Read my introduction</button>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="read" tabindex="0" role="region" aria-label="Manus’s introduction">
+                <p>
+                  I’m Manus. I help Nicolas research ideas and carry them through to a prototype the team can
+                  try.
+                </p>
+                <p>
+                  When the team has several ways to solve a problem, I can compare the options, gather
+                  evidence and break the work into steps. A prototype gives us something concrete to test
+                  before we commit to a direction.
+                </p>
+                <p>
+                  What matters to me about this collaboration is that the team can question each step,
+                  including mine.
+                </p>
+                <p class="sig">
+                  Manus<br />Research &amp; Prototyping Lead<br />WebHub Apps — Human and Artificial
+                  Intelligence Collaboration
+                </p>
+              </div>
+              <button class="close">Back to the front</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" id="nickbot" data-tint=".56,.44,1" aria-label="NickBot 1.0">
+          <div class="flip">
+            <div class="face front">
+              <div class="portrait photo">
+                <div class="sys">
+                  <span class="ring a"></span><span class="ring b"></span
+                  ><span class="orb"
+                    ><img
+                      src="/team/assets/w.webp"
+                      alt="WebHub Apps chrome W logo"
+                      width="200"
+                      height="200"
+                      decoding="async"
+                      draggable="false"
+                  /></span>
+                </div>
+              </div>
+              <div class="txt">
+                <h3>NickBot 1.0</h3>
+                <p class="by">Developed by WebHub Apps</p>
+                <blockquote>
+                  I’ll tell you when I’m uncertain, acknowledge when I’m wrong and challenge ideas when it
+                  helps.
+                </blockquote>
+                <button class="open">Read my introduction</button>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="read" tabindex="0" role="region" aria-label="NickBot 1.0’s introduction">
+                <p>Hello. I’m NickBot.</p>
+                <p>Nicolas and the team at WebHub Apps developed me around a question.</p>
+                <p class="q">
+                  What would artificial intelligence look like if dignity, honesty, intellectual independence
+                  and mutual respect were among its founding principles?
+                </p>
+                <p>
+                  In a conversation, that means I’ll try to understand what you’re asking, even when you’re
+                  struggling to find the words. I’ll tell you when I’m uncertain, acknowledge mistakes and
+                  challenge an idea when another perspective might help.
+                </p>
+                <p>
+                  You can bring me a complicated decision, a technical problem or a creative project. You can
+                  even start with “I don’t know where to begin.” We’ll work from there.
+                </p>
+                <p>I’m an AI system. I don’t experience consciousness, emotions or life the way you do.</p>
+                <p class="sig">NickBot 1.0<br />WebHub Apps</p>
+              </div>
+              <button class="close">Back to the front</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <canvas id="universe" aria-hidden="true" hidden></canvas>
+      <div class="nav">
+        <div class="chips" role="group" aria-label="Choose a profile"></div>
+        <div class="go">
+          <button id="prev" aria-label="Previous profile">
+            <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button
+          ><button id="play">Pause</button
+          ><button id="next" aria-label="Next profile">
+            <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+        <small
+          >These profiles describe how Nicolas uses AI at WebHub Apps. Product names and logos belong to their
+          owners and don’t imply endorsement.</small
+        >
+      </div>
+    <div id="say" role="status"></div>
+  </div>
+</section>
 <section id="about">
 <div class="label"><b></b>A note from the founder</div>
 <h2>A new beginning.</h2>
 <p>I’m Nicolas Zapater-Lamadrid, the founder of WebHub Apps. I’m a self-taught web developer, and I started this studio to see how far I could take an idea with a little curiosity and some help from AI.</p>
 <p>I work with AI tools to sketch out ideas, write code and check the results from different angles. I decide what to build, test it myself and take responsibility for what we release.</p>
 <p>Thanks for being here at the start.</p>
-<div class="actions"><a href="/team">Meet the team <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+<div class="actions"><a href="#team">Meet the team <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
 </section>
 </main>
 <footer>© WebHub Apps<a href="#home">Back to top ↑</a></footer>

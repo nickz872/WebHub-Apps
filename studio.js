@@ -1,4 +1,4 @@
-const canvas = document.querySelector('canvas')
+const canvas = document.querySelector('body > canvas')
 const ctx = canvas.getContext('2d')
 function stars(){
   canvas.width = innerWidth

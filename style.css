@@ -10,7 +10,7 @@ header{height:100px;position:relative;z-index:2}
 .brand{font-size:23px;font-weight:800;letter-spacing:-1.1px}
 .brand img{width:45px;margin-right:11px}
 .brand span{font-weight:500;margin-left:5px}
-nav{position:absolute;left:50%;transform:translateX(-50%);gap:40px;color:#babaca;font-size:14px;font-weight:550}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:min(3vw,40px);color:#babaca;font-size:14px;font-weight:550}
 nav a{position:relative;padding:10px 0}
 nav a[aria-current],nav a:hover{color:white}
 nav a[aria-current]:after{content:'';position:absolute;bottom:0;left:20%;width:60%;height:2px;background:linear-gradient(90deg,#43caff,#bf72ff);box-shadow:0 0 10px #7878ff}
@@ -48,7 +48,7 @@ section{padding:110px 6%;border-bottom:1px solid #ffffff20}
 section p{max-width:40em}
 footer{padding:45px 0;color:#b5b7cc;font-size:14px}
 @media(max-width:950px){
-nav{gap:22px;left:55%}
+nav{gap:18px;left:54%}
 .copy p{max-width:44vw}
 aside{padding:24px 3%}
 aside div{padding-right:3%;letter-spacing:1px}
@@ -57,7 +57,7 @@ aside div{padding-right:3%;letter-spacing:1px}
 header{height:110px;align-items:flex-start;padding-top:22px}
 .brand{font-size:19px}.brand img{width:36px}
 button{padding:7px 12px;font-size:12px}
-nav{top:68px;left:50%;white-space:nowrap;gap:36px}
+nav{top:68px;left:50%;white-space:nowrap;gap:clamp(16px,6vw,36px)}
 .hero{flex-direction:column;padding:40px 0 0;text-align:center}
 .label{justify-content:center;font-size:10px}
 h1,h2{font-size:8.35vw;margin:19px 0}

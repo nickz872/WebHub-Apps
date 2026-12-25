@@ -113,6 +113,7 @@ async function getReply(message, history) {
   return hit ? hit[1] : 'Good question! This is only my prototype, so I don’t have that answer yet. Once my API is connected, I’ll be able to help.';
 }
 const SAMPLES = [
+  [/\b(team|founder|nicolas|nickbot|claude|gemini|manus|perplexity|codex|chatgpt)\b/i, 'Nicolas Zapater-Lamadrid founded WebHub Apps. Choose Team in the main menu to meet Nicolas and the AI tools he works with.'],
   [/person|human|agent|someone/i, 'Of course! Tell me your question first, and I’ll pass it along. That way you won’t have to repeat yourself.'],
   [/sign|log ?in|password|email|account/i, 'Let’s get you back in. Check your inbox for a confirmation email, and look in spam too. If it isn’t there, I can help you request a new one.'],
   [/webhub hire|\bhire\b/i, 'WebHub Hire connects people and employers through practical skills. You can preview it under Our Apps.'],

@@ -41,7 +41,8 @@ svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:rou
 aside{padding:32px 5%;border-radius:22px;border-color:#afbeff30;background:linear-gradient(110deg,#131d354d,#ffffff06,#33165344)}
 aside div{border-right:1px solid #ffffff33;padding-right:5%;line-height:32px}
 aside span{gap:10px;font-size:clamp(18px,1.7vw,30px);letter-spacing:-.045em;font-weight:650;color:#e1e2f2}
-aside img{width:1.38em;filter:invert(1);opacity:.9}
+aside img{width:1.38em}
+aside img.mono{filter:invert(1);opacity:.9}
 .intro aside span:nth-child(3),.intro aside span:last-child{font:600 clamp(22px,2vw,35px) Georgia}
 section{padding:110px 6%;border-bottom:1px solid #ffffff20}
 #apps{background:radial-gradient(ellipse at 70% 60%,#45178e50,transparent 55%)}
@@ -68,6 +69,7 @@ h1,h2{font-size:8.35vw;margin:19px 0}
 aside{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:22px 7% 30px}
 aside div{grid-column:span 2;border:0;text-align:center;letter-spacing:2px}
 aside span{justify-content:center;font-size:16px;gap:6px}
+aside img{width:1.55em}
 section{text-align:center;padding:75px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

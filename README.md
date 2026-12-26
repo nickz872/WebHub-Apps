@@ -11,3 +11,7 @@ Edit the founder’s note and app announcements in index.html. The optional ambi
 ## Team
 
 The homepage includes all seven profiles in the `#team` section of `index.html`. The former `/team` address forwards to that section and preserves links to individual profiles. The profile picker uses the names and icons on the cards. Layout, controls and the optional WebGL transition live in `team/team.css`, `team/team.js` and `team/universe.js`.
+
+## Author
+
+Created by [Nicolas Zapater-Lamadrid](https://www.webhubapps.com/nicolas-zapater-lamadrid/), founder of WebHub Apps.

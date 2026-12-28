@@ -85,7 +85,7 @@ form button{flex:none;width:48px;height:48px;display:grid;place-items:center;pad
 <button id="orb" aria-label="Hear Boreallis again, or stop her"></button>
 <div id="who" style="--i:1"><h2>Boreallis</h2><div id="status">Ready to help</div></div>
 <div id="log" role="log" style="--i:2"></div>
-<div id="asks" style="--i:3"><button>What apps do you have?</button><button>What is WebHub Hire?</button><button>Who is behind this?</button></div>
+<div id="asks" style="--i:3"><button>What is Boreallis?</button><button>How do I join the beta?</button><button>What apps do you have?</button><button>What is WebHub Hire?</button><button>Who is behind this?</button></div>
 <form id="form" style="--i:4">
 <input id="msg" autocomplete="off" aria-label="Message" placeholder="Ask Boreallis" maxlength="1000">
 <button id="mic" type="button" aria-label="Speak your message"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>

@@ -33,7 +33,7 @@ b{width:7px;height:7px;background:#66eaff;border-radius:50%;box-shadow:0 0 12px 
 h1,h2{font-weight:700;font-size:min(4.62vw,77px);letter-spacing:-.057em;line-height:1.15;margin:26px 0}
 h1 span,h2 span{background:linear-gradient(100deg,#4ee9ff,#629aff 35%,#aa80ff 68%,#f28bfa);background-clip:text;color:transparent}
 p{font-size:clamp(16px,1.28vw,21px);line-height:1.7;color:#b5b7cc;max-width:28em}
-.actions{gap:16px;margin-top:35px}
+.actions{flex-wrap:wrap;gap:16px;margin-top:35px}
 .actions a{padding:17px 26px;border-radius:50px;font-size:15px;font-weight:650;gap:17px}
 .actions .primary{background:linear-gradient(110deg,#237eff,#6457fb 57%,#9948f4);box-shadow:0 5px 28px #4844ff47}
 .actions a:hover,#sound:hover{transform:translateY(-3px);border-color:#aaaaff;filter:brightness(1.18)}
@@ -58,7 +58,7 @@ aside div{padding-right:3%;letter-spacing:1px}
 header{height:110px;align-items:flex-start;padding-top:22px}
 .brand{font-size:19px}.brand img{width:36px}
 #sound{padding:7px 12px;font-size:12px}
-nav{top:68px;left:50%;white-space:nowrap;gap:clamp(16px,6vw,36px)}
+nav{top:68px;left:50%;white-space:nowrap;gap:clamp(12px,4.4vw,36px)}
 .hero{flex-direction:column;padding:40px 0 0;text-align:center}
 .label{justify-content:center;font-size:10px}
 h1,h2{font-size:8.35vw;margin:19px 0}

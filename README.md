@@ -14,6 +14,10 @@ Edit the founder’s note and app announcements in index.html. The optional ambi
 
 The page works on a plain local server, but her answers need Vercel. The master copy of her files is in https://github.com/nickz872/Boreallis.
 
+## Boreallis page
+
+`boreallis/index.html` is her landing page at `/boreallis/`. The beta offer (free for the first 5 businesses) is written in that file and in `api/_business.mjs`, so change both together. Beta requests go to contact@webhubapps.com.
+
 ## Team
 
 The homepage includes all seven profiles in the `#team` section of `index.html`. The former `/team` address forwards to that section and preserves links to individual profiles. The profile picker uses the names and icons on the cards. Layout, controls and the optional WebGL transition live in `team/team.css`, `team/team.js` and `team/universe.js`.

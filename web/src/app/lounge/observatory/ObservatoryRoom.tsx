@@ -17,14 +17,16 @@ export function ObservatoryRoom() {
   const [controlsHidden, setControlsHidden] = useState(false);
 
   return (
-    <div className="chrome-edge relative overflow-hidden rounded-[36px] p-2 sm:p-3">
+    // data-keep-clear: the chat button steps aside while the room fills the bottom of the screen,
+    // so nothing prompts visitors here and the room controls stay clear.
+    <div data-keep-clear className="chrome-edge relative overflow-hidden rounded-[36px] p-2 sm:p-3">
       <div className="relative h-[min(78svh,820px)] min-h-[520px] overflow-hidden rounded-[28px] bg-[#02030a]">
         {/* Warm pools of light that soften the midnight blue */}
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_70%,#3a1d6655,transparent_55%),radial-gradient(ellipse_at_75%_25%,#123a6655,transparent_50%),radial-gradient(ellipse_at_60%_95%,#6a2a4a33,transparent_45%)]" />
 
         {/* The slowly turning galaxy */}
         <div aria-hidden="true" className="absolute inset-0">
-          <StarField spin={0.25} twinkle density={0.9} />
+          <StarField spin={0.25} twinkle density={1.8} />
         </div>
 
         {/* The chrome W, reflected faintly in the window */}

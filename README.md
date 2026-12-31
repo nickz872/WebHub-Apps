@@ -24,7 +24,7 @@ The homepage includes all seven profiles in the `#team` section of `index.html`.
 
 ## The new site (in progress)
 
-The next version of the site is being built in `web/` with Next.js, one milestone at a time. See `docs/ROADMAP.md`. Until it is ready, the live site is still the static files in this folder, and `.vercelignore` keeps `web/` and `docs/` out of it.
+The next version of the site is being built in `web/` with Next.js, one milestone at a time. See `docs/ROADMAP.md`. Until it is ready, the live site is still the static files in this folder, and `vercel.json` sends visitors who type a `/web/` or `/docs/` address back to the homepage, so the new app's source files aren't shown on the live site.
 
 ## Author
 

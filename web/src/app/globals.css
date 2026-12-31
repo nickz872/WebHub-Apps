@@ -1,22 +1,52 @@
 @import "tailwindcss";
 
 /*
-  Design tokens. Milestone 2 builds the full visual system on top of these.
-  Colour roles from the brief: cyan for actions, violet for depth,
-  magenta for small highlights, midnight for the background.
+  WebHub Apps design system (Milestone 2).
+
+  Every colour, size and effect here comes from today's live site (style.css,
+  studio.js and the team carousel), so the new app looks like the same studio.
+
+  Colour roles from the brief:
+  - cyan     = actions (buttons, links, focus rings)
+  - violet   = depth (glows, backgrounds, gradients)
+  - magenta  = small highlights (status labels, tiny accents)
+  - midnight = the background, with solid "surface" panels behind text
 */
 @theme {
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-midnight: #03040c;
-  --color-ink: #f7f8ff;
-  --color-mist: #b5b7cc;
-  --color-action: #4ee9ff;
-  --color-depth: #aa80ff;
-  --color-highlight: #f28bfa;
+  /* Base colours */
+  --color-midnight: #03040c; /* page background */
+  --color-night: #0b0d1d; /* solid surface behind text */
+  --color-night-2: #121530; /* raised surface, form fields */
+  --color-ink: #f7f8ff; /* main text */
+  --color-mist: #b5b7cc; /* body text */
+  --color-haze: #b9c5ea; /* small labels */
+
+  /* Roles */
+  --color-action: #4ee9ff; /* cyan */
+  --color-action-2: #629aff; /* cyan's blue partner in gradients */
+  --color-depth: #aa80ff; /* violet */
+  --color-depth-deep: #45178e;
+  --color-highlight: #f28bfa; /* magenta */
+
+  /* Glass and lines */
   --color-glass: rgb(255 255 255 / 0.05);
   --color-line: rgb(255 255 255 / 0.17);
+  --color-line-soft: rgb(255 255 255 / 0.1);
+
+  /* Motion: one calm easing for the whole site */
+  --ease-calm: cubic-bezier(0.6, 0.05, 0.2, 1);
 }
+
+/* Signature gradients, from the headline and the chrome W */
+:root {
+  --gradient-signature: linear-gradient(100deg, #4ee9ff, #629aff 35%, #aa80ff 68%, #f28bfa);
+  --gradient-action: linear-gradient(110deg, #4ee9ff, #629aff);
+  --gradient-chrome: linear-gradient(125deg, #4ee9ff, #629aff 30%, #5a48c8 55%, #aa80ff 75%, #f28bfa);
+}
+
+/* ---------- Page basics ---------- */
 
 html {
   background: var(--color-midnight);
@@ -24,15 +54,209 @@ html {
   scroll-behavior: smooth;
 }
 
-/* People who ask their device for less motion get no smooth scrolling. */
+body {
+  /* The soft violet glow behind the hero on today's site */
+  background: radial-gradient(ellipse at 75% 18%, #15103660, transparent 52%);
+  overflow-x: clip;
+}
+
+/* A clear focus ring for keyboard users on every link, button and field. */
+:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #629aff66;
+}
+
+/* ---------- Reusable pieces ---------- */
+
+@layer components {
+  /* Small uppercase label with a glowing cyan dot, like the labels on today's site */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.21em;
+    text-transform: uppercase;
+    color: var(--color-haze);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #66eaff;
+    box-shadow: 0 0 12px 2px #29ccff90;
+  }
+
+  /* The cyan-to-pink gradient used on key words in headlines */
+  .text-signature {
+    background: var(--gradient-signature);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  /* Display headline: big and tight, the same rhythm as today's h1 */
+  .display {
+    font-weight: 700;
+    font-size: clamp(34px, 4.62vw, 77px);
+    letter-spacing: -0.057em;
+    line-height: 1.15;
+  }
+  .heading {
+    font-weight: 700;
+    font-size: clamp(28px, 3.2vw, 52px);
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+  .lead {
+    font-size: clamp(16px, 1.28vw, 21px);
+    line-height: 1.7;
+    color: var(--color-mist);
+  }
+
+  /* Frosted glass, for artwork frames and decorative panels */
+  .glass {
+    background: linear-gradient(115deg, #ffffff0c, #ffffff04);
+    border: 1px solid #ffffff2b;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Solid, high-contrast panel for anything people read (the brief asks for this) */
+  .surface {
+    background: var(--color-night);
+    border: 1px solid var(--color-line-soft);
+  }
+
+  /* Chrome edge: a thin gradient border, like the team cards */
+  .chrome-edge {
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(130deg, #111b3d, #0a0c1f 48%, #22103a) padding-box,
+      var(--gradient-chrome) border-box;
+  }
+
+  /*
+    Moving reflection: a soft band of light that slides across chrome and artwork.
+    Put the class on any box; it adds the band on top.
+  */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.08) 47%,
+      rgb(190 230 255 / 0.16) 50%,
+      rgb(255 255 255 / 0.08) 53%,
+      transparent 60%
+    );
+    transform: translateX(-60%);
+    animation: sheen 9s var(--ease-calm) infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Form fields: solid background, visible border, cyan focus */
+  .field {
+    width: 100%;
+    border-radius: 16px;
+    background: var(--color-night-2);
+    border: 1px solid var(--color-line);
+    padding: 14px 16px;
+    color: var(--color-ink);
+    font-size: 16px; /* 16px stops phones from zooming in */
+    transition: border-color 0.2s;
+  }
+  .field::placeholder {
+    color: #8b8ea8;
+  }
+  .field:hover {
+    border-color: #aab4ff80;
+  }
+  .field:focus {
+    border-color: var(--color-action);
+    outline: none;
+    box-shadow: 0 0 0 3px #4ee9ff40;
+  }
+}
+
+/* ---------- Signature animations ---------- */
+
+@keyframes sheen {
+  0%,
+  55% {
+    transform: translateX(-60%);
+  }
+  100% {
+    transform: translateX(60%);
+  }
+}
+
+/* Gentle floating, used on the chrome W and the Boreallis orb */
+@keyframes float {
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+/* A slow breathing glow for the one luminous action */
+@keyframes glow {
+  to {
+    box-shadow: 0 6px 38px #4ee9ff66;
+  }
+}
+
+/* The bars in the sound button */
+@keyframes beat {
+  to {
+    transform: scaleY(0.25);
+  }
+}
+
+/* Chat bubbles arriving */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/*
+  The still version of every animation.
+  It turns on when the visitor's device asks for less motion,
+  or when they press "Motion on" in the header to switch it off
+  (that sets data-motion="still" on <html>).
+*/
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
-
-/* A clear focus ring for keyboard users on every link and button. */
-:focus-visible {
-  outline: 2px solid var(--color-action);
-  outline-offset: 3px;
+html[data-motion="still"] {
+  scroll-behavior: auto;
+}
+html[data-motion="still"] *,
+html[data-motion="still"] *::before,
+html[data-motion="still"] *::after {
+  animation: none !important;
+  transition: none !important;
 }

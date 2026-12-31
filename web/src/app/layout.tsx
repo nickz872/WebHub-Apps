@@ -5,6 +5,9 @@ import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { site } from "@/lib/site";
+import { motionBootScript } from "@/lib/motionBoot";
+import { StarField } from "@/components/effects/StarField";
+import { ChatLauncher } from "@/components/ChatLauncher";
 import "./globals.css";
 
 // Plus Jakarta Sans, the same font file today's site uses.
@@ -32,8 +35,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jakarta.variable}>
+    // suppressHydrationWarning: the motion script below may add data-motion to <html> before React loads.
+    <html lang="en" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        {/* Remembers a visitor's "Motion off" choice before the page paints. */}
+        <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
+      </head>
       <body className="min-h-svh font-sans antialiased">
+        {/* The still star field behind every page, as on today's site. */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+          <StarField />
+        </div>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-midnight"
@@ -45,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
+        <ChatLauncher />
       </body>
     </html>
   );

@@ -28,6 +28,7 @@ export const footerNav: NavLink[] = [
   { label: "My WebHub", href: "/account/" },
   { label: "Store", href: "/store/" },
   { label: "About Nicolas", href: "/nicolas-zapater-lamadrid/" },
+  { label: "Design system", href: "/design/" },
 ];
 
 // The homepage sections, in order. Each `id` is also an address like /#apps,

@@ -39,9 +39,14 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
 
   const appBySlug = (slug: string) => products.find((p) => p.slug === slug);
 
+  // If someone signs in as a different customer (for example in another tab),
+  // never show the previous customer's dashboard while the new one loads.
+  const current = data && account.status === "signed-in" && data.email === account.email ? data : null;
+
   // Load the dashboard once someone is signed in.
   const load = useCallback(async () => {
     if (account.status !== "signed-in") return;
+    setData(null); // clear the old dashboard first
     try {
       const loaded = await account.store.load();
       setData(loaded);
@@ -50,29 +55,35 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
     } catch (e) {
       setProblem(e instanceof AccountNotReadyError ? "not-ready" : "failed");
     }
-  }, [account]);
+    // Reload only when a different person signs in, not on every session refresh.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [account.status, account.email]);
 
   useEffect(() => {
     load();
   }, [load]);
 
-  // Show the change at once, save it, and undo it on screen if saving fails.
-  async function change(update: (d: Dashboard) => Dashboard, save: () => Promise<void>, done?: string) {
-    if (!data) return;
-    const before = data;
-    setData(update(data));
+  // Show the change at once, then save it. If saving fails, only that one
+  // change is undone on screen, so other changes made meanwhile stay.
+  async function change(
+    apply: (d: Dashboard) => Dashboard,
+    undo: (d: Dashboard) => Dashboard,
+    save: () => Promise<void>,
+    done?: string,
+  ) {
+    setData((d) => (d ? apply(d) : d));
     try {
       await save();
       if (done) setNotice(done);
     } catch {
-      setData(before);
+      setData((d) => (d ? undo(d) : d));
       setNotice("That didn't save. Please try again.");
     }
   }
 
   // --- Before the dashboard can show --------------------------------------------
 
-  if (account.status === "loading" || (account.status === "signed-in" && !data && !problem)) {
+  if (account.status === "loading" || (account.status === "signed-in" && !current && !problem)) {
     return <Frame title="My WebHub">Opening your dashboard…</Frame>;
   }
 
@@ -87,7 +98,7 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
     );
   }
 
-  if (problem || !data) {
+  if (problem || !current) {
     return (
       <Frame title="My WebHub">
         <p>
@@ -109,9 +120,10 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
 
   // --- The dashboard ------------------------------------------------------------
 
+  const dash = current; // the signed-in customer's dashboard
   const store = account.store;
-  const name = data.profile.displayName || data.email.split("@")[0];
-  const unread = data.notifications.filter((n) => !n.read).length;
+  const name = dash.profile.displayName || dash.email.split("@")[0];
+  const unread = dash.notifications.filter((n) => !n.read).length;
 
   return (
     <div className="py-12 sm:py-20">
@@ -119,7 +131,7 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
         <div>
           <p className="eyebrow">My WebHub{store.kind === "demo" ? " · sample account" : ""}</p>
           <h1 className="display mt-6">Welcome, {name}</h1>
-          <p className="mt-4 text-mist">Signed in as {data.email}</p>
+          <p className="mt-4 text-mist">Signed in as {dash.email}</p>
         </div>
         <button type="button" onClick={() => store.signOut()} className={buttonClass("glass")}>
           Sign out
@@ -139,11 +151,11 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
         <Panel title={unread ? `Messages (${unread} new)` : "Messages"}>
-          {data.notifications.length === 0 ? (
+          {dash.notifications.length === 0 ? (
             <Empty>Nothing new. Messages about your apps and requests will appear here.</Empty>
           ) : (
             <ul className="divide-y divide-line-soft">
-              {data.notifications.map((note) => (
+              {dash.notifications.map((note) => (
                 <li key={note.id} className="py-4 first:pt-0 last:pb-0">
                   <div className="flex items-start gap-3">
                     {!note.read && (
@@ -168,10 +180,8 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
                             className="font-semibold text-mist underline-offset-4 hover:text-ink hover:underline"
                             onClick={() =>
                               change(
-                                (d) => ({
-                                  ...d,
-                                  notifications: d.notifications.map((n) => (n.id === note.id ? { ...n, read: true } : n)),
-                                }),
+                                (d) => setRead(d, note.id, true),
+                                (d) => setRead(d, note.id, false),
                                 () => store.markRead(note.id),
                               )
                             }
@@ -189,11 +199,11 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
         </Panel>
 
         <Panel title="Your apps">
-          {data.access.length === 0 ? (
+          {dash.access.length === 0 ? (
             <Empty>When you join a beta or get access to one of our apps, it shows here with a link to continue.</Empty>
           ) : (
             <ul className="grid gap-3">
-              {data.access.map(({ slug, status }) => {
+              {dash.access.map(({ slug, status }) => {
                 const app = appBySlug(slug);
                 return (
                   <li key={slug} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line-soft p-4">
@@ -214,13 +224,13 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
         </Panel>
 
         <Panel title="Saved apps">
-          {data.saved.length === 0 ? (
+          {dash.saved.length === 0 ? (
             <Empty>
               Nothing saved yet. Press Save on any app in <Link href="/apps/" className="text-action underline-offset-4 hover:underline">Our apps</Link>.
             </Empty>
           ) : (
             <ul className="grid gap-3">
-              {data.saved.map((slug) => {
+              {dash.saved.map((slug) => {
                 const app = appBySlug(slug);
                 return (
                   <li key={slug} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-line-soft p-4">
@@ -236,7 +246,8 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
                       aria-label={`Remove ${app?.name ?? slug} from saved apps`}
                       onClick={() =>
                         change(
-                          (d) => ({ ...d, saved: d.saved.filter((s) => s !== slug) }),
+                          (d) => ({ ...d, saved: toggle(d.saved, slug, false) }),
+                          (d) => ({ ...d, saved: toggle(d.saved, slug, true) }),
                           () => store.setSaved(slug, false),
                           `Removed ${app?.name ?? slug}.`,
                         )
@@ -257,7 +268,7 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
           </p>
           <ul className="grid gap-2">
             {products.map((app) => {
-              const on = data.alerts.includes(app.slug);
+              const on = dash.alerts.includes(app.slug);
               return (
                 <li key={app.slug}>
                   <label className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-line-soft p-4">
@@ -269,7 +280,8 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
                       className="h-5 w-5 shrink-0 accent-[#4ee9ff]"
                       onChange={() =>
                         change(
-                          (d) => ({ ...d, alerts: on ? d.alerts.filter((s) => s !== app.slug) : [...d.alerts, app.slug] }),
+                          (d) => ({ ...d, alerts: toggle(d.alerts, app.slug, !on) }),
+                          (d) => ({ ...d, alerts: toggle(d.alerts, app.slug, on) }),
                           () => store.setAlert(app.slug, !on),
                           on ? `Alerts off for ${app.name}.` : `Alerts on for ${app.name}.`,
                         )
@@ -284,23 +296,27 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
 
         <Panel title="Your requests">
           <Empty>
-            Beta requests and project enquiries you send with {data.email} will show here, with their reference numbers
+            Beta requests and project enquiries you send with {dash.email} will show here, with their reference numbers
             and replies. They connect to your account only through this verified email address.
           </Empty>
         </Panel>
 
         <Preferences
-          profile={data.profile}
-          onSave={(profile) =>
+          // A new key resets the form when another customer signs in or a save is undone.
+          key={`${dash.email}:${JSON.stringify(dash.profile)}`}
+          profile={dash.profile}
+          onSave={(profile) => {
+            const before = dash.profile;
             change(
               (d) => ({ ...d, profile }),
+              (d) => ({ ...d, profile: before }),
               async () => {
                 await store.saveProfile(profile);
                 setVisitorStill(profile.calmMotion);
               },
               "Preferences saved.",
-            )
-          }
+            );
+          }}
         />
       </div>
     </div>
@@ -308,6 +324,16 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
 }
 
 // --- Small pieces ---------------------------------------------------------------
+
+// Add or remove one app slug from a list.
+function toggle(list: string[], slug: string, on: boolean) {
+  return on ? Array.from(new Set([...list, slug])) : list.filter((s) => s !== slug);
+}
+
+// Mark one message read or unread.
+function setRead(d: Dashboard, id: string, read: boolean): Dashboard {
+  return { ...d, notifications: d.notifications.map((n) => (n.id === id ? { ...n, read } : n)) };
+}
 
 function Frame({ title, children }: { title: string; children: React.ReactNode }) {
   return (

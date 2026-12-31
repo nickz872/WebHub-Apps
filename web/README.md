@@ -17,7 +17,11 @@ Then open http://localhost:3000. No keys are needed: without Supabase settings, 
 ## Where things are
 
 - `src/app/` – one folder per page. `page.tsx` is the page; `layout.tsx` is the frame around every page.
+- `src/app/globals.css` – the design system: colours, type, glass, chrome and animations.
 - `src/components/` – the header, footer and reusable pieces like `Button` and `Section`.
+- `src/components/effects/` – the star field, chrome W, sound button and motion button.
+- `src/lib/motion.ts` and `src/lib/ambientSound.ts` – the site-wide motion switch and the opt-in sound.
+- `/design/` in the browser – the whole design system on one page.
 - `src/lib/site.ts` – the site name, navigation and homepage section order.
 - `src/lib/catalogue.ts` – the app list (moves to Supabase in Milestone 4).
 - `src/lib/supabase/` – the database connection and table types.

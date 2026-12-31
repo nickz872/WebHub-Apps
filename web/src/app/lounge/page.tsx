@@ -15,8 +15,8 @@ export default function LoungePage() {
       </Placeholder>
       <ul className="grid gap-6 md:grid-cols-3">
         {loungeSpaces.map((space) => (
-          <li key={space.slug} className="rounded-3xl border border-line bg-glass p-6">
-            <h2 className="text-xl font-bold">
+          <li key={space.slug} className="glass rounded-[24px] p-7">
+            <h2 className="text-xl font-bold tracking-[-0.03em]">
               <Link href={`/lounge/${space.slug}/`} className="hover:text-action">
                 {space.name}
               </Link>

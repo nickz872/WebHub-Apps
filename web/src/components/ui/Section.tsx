@@ -1,18 +1,28 @@
 // A homepage section with an id, so /#apps, /#team and /#about keep working.
+// It has an optional small label above the title and an optional intro line.
 
 type Props = {
   id: string;
-  title: string;
+  title: React.ReactNode;
+  eyebrow?: string;
+  intro?: React.ReactNode;
   children?: React.ReactNode;
+  className?: string;
 };
 
-export function Section({ id, title, children }: Props) {
+export function Section({ id, title, eyebrow, intro, children, className = "" }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t border-line py-20">
-      <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight">
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={`scroll-mt-24 border-t border-line-soft py-20 sm:py-28 ${className}`}
+    >
+      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+      <h2 id={`${id}-title`} className="heading mt-5">
         {title}
       </h2>
-      <div className="mt-6 text-mist">{children}</div>
+      {intro && <p className="lead mt-5 max-w-[40em]">{intro}</p>}
+      {children && <div className="mt-10">{children}</div>}
     </section>
   );
 }

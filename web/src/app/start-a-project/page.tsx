@@ -1,16 +1,23 @@
-// /start-a-project/: the client enquiry form (built in Milestone 7).
-// It will ask what problem to solve, who would use the app and how to reach them,
-// then show a reference number. Marketing consent stays a separate choice.
+// /start-a-project/: the client enquiry form.
+// Milestone 2 shows the finished look; Milestone 7 makes it send.
 
 import type { Metadata } from "next";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { EnquiryForm } from "./EnquiryForm";
 
 export const metadata: Metadata = { title: "Start a project" };
 
 export default function StartProjectPage() {
   return (
-    <Placeholder title="Start a project" milestone={7}>
-      Tell us what problem you want to solve and who would use the app. You&apos;ll get a reference number and the next step.
-    </Placeholder>
+    <div className="grid gap-12 py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+      <div>
+        <p className="eyebrow">Work with us</p>
+        <h1 className="display mt-6">Start a project</h1>
+        <p className="lead mt-6 max-w-[26em]">
+          Tell us what problem you want to solve and who would use the app. You&apos;ll get a reference number and the
+          next step.
+        </p>
+      </div>
+      <EnquiryForm />
+    </div>
   );
 }

@@ -7,13 +7,12 @@ import { ObservatoryRoom } from "./ObservatoryRoom";
 
 const space = loungeSpaces.find((s) => s.slug === "observatory")!;
 
-export const metadata: Metadata = { title: space.name };
+export const metadata: Metadata = { title: space.name, description: space.summary };
 
 export default function ObservatoryPage() {
   return (
     <div className="py-8 sm:py-12">
       <ObservatoryRoom />
-      <p className="mt-6 max-w-[40em] text-[15px] leading-relaxed text-mist">{space.summary}</p>
     </div>
   );
 }

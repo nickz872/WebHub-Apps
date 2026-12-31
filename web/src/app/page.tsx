@@ -111,7 +111,7 @@ export default async function HomePage() {
       {/* A small, quiet invitation to the Lounge */}
       <Section id="lounge" eyebrow="Digital Lounge" title="A place to spend time with no agenda.">
         <Link
-          href="/lounge/observatory/"
+          href="/lounge/"
           className="chrome-edge sheen group relative block overflow-hidden rounded-[32px] p-8 sm:p-12"
         >
           <span className="relative z-[2] block max-w-[34em] text-lg leading-relaxed text-mist">
@@ -119,7 +119,7 @@ export default async function HomePage() {
             has to explain why they&apos;re there.
           </span>
           <span className="relative z-[2] mt-6 inline-flex items-center gap-2 font-semibold text-action">
-            Visit the Observatory
+            Enter the Lounge
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current stroke-2 transition group-hover:translate-x-1">
               <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

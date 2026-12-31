@@ -10,8 +10,8 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 | 2 | Luxury visual identity | Done |
 | 3 | Homepage and team | Done |
 | 4 | Dynamic application catalogue | Done |
-| 5 | Authentication and customer dashboard | In review |
-| 6 | Digital Lounge | Not started |
+| 5 | Authentication and customer dashboard | Done |
+| 6 | Digital Lounge | In review |
 | 7 | Boreallis and customer services | Not started |
 | 8 | WebHub Apps Store | Not started |
 | 9 | Founder's Control Center | Not started |
@@ -69,8 +69,19 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 - On previews only, "Use a sample account" opens My WebHub with pretend data kept in that browser, so the screens can be checked without signing in.
 - Beta requests and project enquiries connect to an account in Milestone 7, only through the account's verified email address.
 
+## Milestone 6: what's in place
+
+- The Lounge entrance at `/lounge/`: the tall window over a slowly turning galaxy with the chrome W reflected in it, "Welcome to the Lounge. Stay as long as you like.", sound off, and one row of controls to dim the room or still the scene. Below it, the three rooms and a short note on how people and AI share the room.
+- The Observatory (`/lounge/observatory/`): watch the sky, choose a sound (Night sky, Soft rain or Hearth, all off until pressed), dim the room, stop all motion or hide every control. No account, microphone or camera needed.
+- The Fireside (`/lounge/fireside/`): a warm, firelit room, text first. Today it's private to the visitor.
+- The Atelier (`/lounge/atelier/`): a canvas to draw on (colours, three brush sizes, eraser) and a story page. Work disappears on leaving unless the visitor saves it, which downloads it to their own device.
+- NickBot, optional in every room. Nothing talks on arrival. Before the first invitation the visitor reads that NickBot is an AI and where their words go, then chooses what it may do: suggest a topic, take turns in a game, improvise a story or simply wait. NickBot is always labelled as an AI. Quiet mode pauses it, Dismiss ends the session and clears the conversation, and leaving the room does the same. In the Atelier, the visitor can show NickBot their drawing.
+- NickBot's server route (`web/src/app/api/lounge/companion/route.ts`) works like Boreallis's: the AI key lives only in the server setting `ANTHROPIC_API_KEY`, only this website can use it, each visitor is limited to a few messages a minute, and nothing a visitor writes is stored or logged. Without the key it says NickBot isn't connected and costs nothing.
+- No new database tables and no accounts needed. The chat button stays out of the Lounge.
+- Shared rooms with friends (who's present, mute, block, report, leave, consent before publishing anything made together) open by invitation later, as planned in Milestone 7.
+
 ## Waiting on a decision
 
-- **Switching on sign-in in NickBot-1.0.** Two steps need Nicolas's yes: running `0003_accounts.sql` there, and adding the WebHub addresses to the sign-in links Supabase allows (Authentication, URL Configuration). Until then, signing in works but My WebHub says it isn't switched on yet.
+- **Connecting NickBot in the Lounge.** NickBot answers only once `ANTHROPIC_API_KEY` is added to the Vercel project that serves the new site. Each message costs a little on the AI account, so this waits for Nicolas's yes.
 
 - **How the new app ships.** With the homepage moved across (Milestone 3), the WebHub Apps Vercel project could switch its root folder to `web/`. Nicolas decides when. Until then the live site is unchanged. Before switching, Boreallis's live chat (`boreallis.js` and `api/agent.mjs`) needs its new home, which is planned for Milestone 7.

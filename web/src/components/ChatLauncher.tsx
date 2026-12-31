@@ -6,7 +6,8 @@
 // It stays out of the way, as the brief asks:
 //  - it hides while someone is typing in a form field, and
 //  - it hides while anything marked data-keep-clear (forms, carousel controls)
-//    is in the bottom part of the screen, where the button sits.
+//    is in the bottom part of the screen, where the button sits, and
+//  - it doesn't appear in the Digital Lounge at all.
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -86,6 +87,9 @@ export function ChatLauncher() {
   }, [pathname]);
 
   const hidden = (typing || blocked) && !open;
+
+  // The Lounge has no product prompts, so the chat button stays out of its rooms.
+  if (pathname.startsWith("/lounge")) return null;
 
   return (
     <div

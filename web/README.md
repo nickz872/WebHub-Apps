@@ -59,6 +59,14 @@ To give a customer access to an app or send them a message (until the Control Ce
 
 On previews, "Use a sample account" on `/sign-in/` shows My WebHub with pretend data that stays in that browser.
 
+## The Digital Lounge (Milestone 6)
+
+- `src/app/lounge/` – the entrance and the three rooms: `observatory/`, `fireside/` and `atelier/` (with `DrawingCanvas.tsx`).
+- `src/components/lounge/` – the shared window (`LoungeWindow.tsx`), room controls (`RoomControls.tsx`) and the optional NickBot session (`CompanionPanel.tsx`).
+- `src/lib/lounge/companion.ts` – what NickBot may do when invited, and the call to the server.
+- `src/app/api/lounge/companion/route.ts` – NickBot's server route. It needs the server setting `ANTHROPIC_API_KEY` (never put the key in a file). Without it, NickBot politely says it isn't connected.
+- Nothing in the Lounge is saved on the server. Drawings and stories are only kept if the visitor downloads them.
+
 ## Author
 
 Created by [Nicolas Zapater-Lamadrid](https://www.webhubapps.com/nicolas-zapater-lamadrid/), founder of WebHub Apps.

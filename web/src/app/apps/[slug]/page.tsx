@@ -1,50 +1,65 @@
 // One page per app, like /apps/webhub-hire/.
 //
-// Milestone 2 sets the layout: a preview, who it's for, its status, privacy,
-// support and one primary action. The wording is sample text until Milestone 4,
-// when each product's published details come from Supabase.
+// Everything on this page comes from the app's PUBLISHED details in the
+// catalogue (Supabase, or the backup copy in lib/catalogue-seed.ts).
+// A draft app has no page: its address shows "not found" until it's published.
 
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
-import { getProduct, primaryAction, products } from "@/lib/catalogue";
+import { getProduct, getProducts, primaryAction } from "@/lib/catalogue";
 import { accentColour } from "@/lib/accents";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Build a page for every app in the catalogue.
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+// Kept and refreshed at most every 5 minutes, or right after a publish.
+export const revalidate = 300;
+
+// Build a page for every published app. An app published later gets its page
+// on its first visit, without a new deployment.
+export async function generateStaticParams() {
+  return (await getProducts()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const product = getProduct((await params).slug);
-  return { title: product?.name ?? "App not found" };
+  const product = await getProduct((await params).slug);
+  if (!product) return { title: "App not found" };
+  return { title: product.name, description: product.summary };
 }
 
+const linkStyle = "font-semibold text-action underline-offset-4 hover:underline";
+
 export default async function ProductPage({ params }: Props) {
-  const product = getProduct((await params).slug);
+  const product = await getProduct((await params).slug);
   if (!product) notFound();
   const accent = accentColour[product.accent];
 
-  // The small facts down the side of the page
+  // Support: the app's own support page if it has one, otherwise the studio's email.
+  const support = product.supportUrl ? (
+    <a href={product.supportUrl} className={linkStyle}>
+      Get help with {product.name}
+    </a>
+  ) : (
+    <a href={`mailto:${site.contactEmail}`} className={linkStyle}>
+      {site.contactEmail}
+    </a>
+  );
+
+  // The small facts down the side of the page. Empty ones say plainly that they're coming.
   const facts = [
-    { label: "Who it's for", value: product.audience },
+    { label: "Who it's for", value: product.audience ?? "Coming soon." },
+    { label: "Where it stands", value: product.statusLabel ?? "See the label above." },
+    ...(product.offerTerms ? [{ label: "The offer", value: product.offerTerms }] : []),
     {
       label: "Privacy",
-      value: "A plain summary of what this app keeps, and for how long, will appear here before launch.",
+      value:
+        product.privacyNote ??
+        "A plain summary of what this app keeps, and for how long, will appear here before launch.",
     },
-    {
-      label: "Support",
-      value: (
-        <a href={`mailto:${site.contactEmail}`} className="font-semibold text-action underline-offset-4 hover:underline">
-          {site.contactEmail}
-        </a>
-      ),
-    },
+    { label: "Support", value: support },
   ];
 
   return (
@@ -64,9 +79,12 @@ export default async function ProductPage({ params }: Props) {
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
         {/* Words and the one action come first, above the preview on phones */}
         <div>
-          <StatusPill status={product.status} />
+          <StatusPill status={product.status} label={product.statusLabel} />
           <h1 className="display mt-6">{product.name}</h1>
           <p className="lead mt-5 max-w-[30em]">{product.summary}</p>
+          {product.description && (
+            <p className="mt-5 max-w-[34em] text-[16px] leading-relaxed text-mist">{product.description}</p>
+          )}
           <div className="mt-9">
             <Button href={product.destination}>{primaryAction(product.status)}</Button>
           </div>
@@ -87,7 +105,7 @@ export default async function ProductPage({ params }: Props) {
             {product.preview ? (
               <img
                 src={product.preview}
-                alt={`${product.name} preview`}
+                alt={product.previewAlt ?? `${product.name} preview`}
                 width={1000}
                 height={797}
                 className="h-full w-full animate-[float_7s_ease-in-out_infinite_alternate] object-contain mix-blend-screen"
@@ -97,7 +115,7 @@ export default async function ProductPage({ params }: Props) {
             )}
           </div>
           <figcaption className="relative z-[2] px-3 pb-1 pt-4 text-sm text-mist">
-            {product.preview ? `${product.name}` : "Screenshots arrive with the catalogue in Milestone 4."}
+            {product.preview ? product.name : "A screenshot will appear here once one is published."}
           </figcaption>
         </figure>
       </div>

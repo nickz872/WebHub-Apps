@@ -2,9 +2,13 @@
 -- This file has NOT been run on any Supabase project. It is a starting plan
 -- for later milestones. Review it before applying it anywhere.
 --
+-- The app tables (products and their draft/published versions) moved to
+-- 0002_catalogue.sql in Milestone 4, as webhub_apps and webhub_app_versions.
+-- Run 0002 on its own; this file is still only a plan for Milestones 5 to 7.
+-- Before running this one: the NickBot-1.0 project already has its own
+-- "profiles" table, so the customer tables here need new names if they go there.
+--
 -- Tables:
---   products           one row per app (Boreallis, Hire, Master API, Star Project)
---   product_versions   a draft and a published version of each app's public details
 --   beta_requests      "Request beta access" form submissions
 --   project_enquiries  "Start a project" form submissions
 --   profiles           customer accounts (My WebHub), linked to Supabase Auth
@@ -16,41 +20,6 @@
 -- them on the server with a private key (Milestone 9).
 
 create extension if not exists pgcrypto;
-
--- Apps -------------------------------------------------------------------
-
-create table public.products (
-  id uuid primary key default gen_random_uuid(),
-  slug text not null unique check (slug ~ '^[a-z0-9-]+$'),
-  created_at timestamptz not null default now()
-);
-
-create table public.product_versions (
-  id uuid primary key default gen_random_uuid(),
-  product_id uuid not null references public.products (id) on delete cascade,
-  state text not null check (state in ('draft', 'published')),
-  name text not null,
-  summary text not null,
-  description text,
-  status text not null check (status in ('available', 'beta', 'in_development')),
-  destination text not null,
-  screenshot_url text,
-  offer_terms text,
-  published_at timestamptz,
-  created_at timestamptz not null default now()
-);
-
--- At most one current draft and one current published version per app.
-create unique index product_versions_one_per_state on public.product_versions (product_id, state);
-
-alter table public.products enable row level security;
-alter table public.product_versions enable row level security;
-
-create policy "Anyone can read apps" on public.products
-  for select using (true);
-
-create policy "Anyone can read published app details" on public.product_versions
-  for select using (state = 'published');
 
 -- Forms --------------------------------------------------------------------
 
@@ -105,9 +74,9 @@ create table public.profiles (
 
 create table public.saved_products (
   user_id uuid not null references auth.users (id) on delete cascade,
-  product_id uuid not null references public.products (id) on delete cascade,
+  app_id uuid not null references public.webhub_apps (id) on delete cascade,
   created_at timestamptz not null default now(),
-  primary key (user_id, product_id)
+  primary key (user_id, app_id)
 );
 
 alter table public.profiles enable row level security;

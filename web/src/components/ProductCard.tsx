@@ -14,7 +14,7 @@ export function ProductCard({ product }: { product: Product }) {
       style={{ "--accent": accent } as React.CSSProperties}
       className="group relative flex flex-col rounded-[24px] border border-[#b8caff35] bg-[radial-gradient(ellipse_at_12%_0%,color-mix(in_srgb,var(--accent)_14%,transparent),transparent_65%),#101224] p-7 transition duration-300 focus-within:border-[var(--accent)] hover:border-[var(--accent)] hover:shadow-[0_0_28px_color-mix(in_srgb,var(--accent)_14%,transparent)] sm:p-8"
     >
-      <StatusPill status={product.status} />
+      <StatusPill status={product.status} label={product.statusLabel} />
       <h3 className="mt-6 text-[22px] font-bold tracking-[-0.04em] text-ink">
         {/* The whole card is clickable through this link's ::after layer. */}
         <Link href={`/apps/${product.slug}/`} className="outline-none after:absolute after:inset-0 after:rounded-[24px] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-action">

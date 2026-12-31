@@ -22,6 +22,10 @@ The page works on a plain local server, but her answers need Vercel. The master 
 
 The homepage includes all seven profiles in the `#team` section of `index.html`. The former `/team` address forwards to that section and preserves links to individual profiles. The profile picker uses the names and icons on the cards. Layout, controls and the optional WebGL transition live in `team/team.css`, `team/team.js` and `team/universe.js`.
 
+## The new site (in progress)
+
+The next version of the site is being built in `web/` with Next.js, one milestone at a time. See `docs/ROADMAP.md`. Until it is ready, the live site is still the static files in this folder, and `vercel.json` sends visitors who type a `/web/` or `/docs/` address back to the homepage, so the new app's source files aren't shown on the live site.
+
 ## Author
 
 Created by [Nicolas Zapater-Lamadrid](https://www.webhubapps.com/nicolas-zapater-lamadrid/), founder of WebHub Apps.

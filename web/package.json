@@ -1,0 +1,30 @@
+{
+  "name": "webhub-apps-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The new webhubapps.com, built with Next.js. Created by Nicolas Zapater-Lamadrid.",
+  "author": "Nicolas Zapater-Lamadrid (https://www.webhubapps.com/nicolas-zapater-lamadrid/)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2"
+  }
+}

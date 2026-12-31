@@ -1,0 +1,5 @@
+# Keep the new Next.js app's source and the planning docs out of today's static site.
+# The live homepage is built from the files at the top of this repository; nothing in
+# web/ or docs/ is served by it.
+/web
+/docs

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Milestone 2 builds the full visual system on top of these.
+  Colour roles from the brief: cyan for actions, violet for depth,
+  magenta for small highlights, midnight for the background.
+*/
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-midnight: #03040c;
+  --color-ink: #f7f8ff;
+  --color-mist: #b5b7cc;
+  --color-action: #4ee9ff;
+  --color-depth: #aa80ff;
+  --color-highlight: #f28bfa;
+  --color-glass: rgb(255 255 255 / 0.05);
+  --color-line: rgb(255 255 255 / 0.17);
+}
+
+html {
+  background: var(--color-midnight);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+}
+
+/* People who ask their device for less motion get no smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* A clear focus ring for keyboard users on every link and button. */
+:focus-visible {
+  outline: 2px solid var(--color-action);
+  outline-offset: 3px;
+}

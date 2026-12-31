@@ -11,7 +11,7 @@ const labels: Record<ReleaseStatus, string> = {
 
 export function StatusPill({ status }: { status: ReleaseStatus }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-highlight/35 bg-highlight/10 px-3 py-1 text-xs font-bold tracking-wide text-[#f9b8fc]">
+    <span className="inline-flex w-fit items-center gap-2 rounded-full border border-highlight/35 bg-highlight/10 px-3 py-1 text-xs font-bold tracking-wide text-[#f9b8fc]">
       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-highlight shadow-[0_0_8px_#f28bfa]" />
       {labels[status]}
     </span>

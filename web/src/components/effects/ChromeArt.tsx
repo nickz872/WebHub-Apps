@@ -35,10 +35,11 @@ export function ChromeArt({
   }
 
   return (
-    <div onPointerMove={tilt} onPointerLeave={reset} className={`relative ${className}`}>
+    // mix-blend-screen lets the artwork's dark background melt into the page, as on today's site.
+    <div onPointerMove={tilt} onPointerLeave={reset} className={`relative mix-blend-screen ${className}`}>
       {/* The float lives on the wrapper so it doesn't fight the mouse tilt. */}
       <div className="animate-[float_7s_ease-in-out_infinite_alternate]">
-        <div className="sheen rounded-full [mask-image:radial-gradient(ellipse_63%_53%,black_70%,transparent_100%)]">
+        <div className="sheen [mask-image:radial-gradient(ellipse_63%_53%,black_70%,transparent_100%)]">
           <img
             ref={imageRef}
             src={src}
@@ -46,7 +47,7 @@ export function ChromeArt({
             width={1254}
             height={1254}
             fetchPriority="high"
-            className="block h-auto w-full mix-blend-screen transition-transform duration-700 ease-out"
+            className="block h-auto w-full transition-transform duration-700 ease-out"
           />
         </div>
       </div>

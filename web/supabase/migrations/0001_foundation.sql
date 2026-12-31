@@ -4,18 +4,15 @@
 --
 -- The app tables (products and their draft/published versions) moved to
 -- 0002_catalogue.sql in Milestone 4, as webhub_apps and webhub_app_versions.
--- Run 0002 on its own; this file is still only a plan for Milestones 5 to 7.
--- Before running this one: the NickBot-1.0 project already has its own
--- "profiles" table, so the customer tables here need new names if they go there.
+-- Customer accounts moved to 0003_accounts.sql in Milestone 5, as webhub_profiles
+-- and webhub_saved_apps (NickBot-1.0 already has its own "profiles" table).
+-- What's left here is only a plan for the forms in Milestone 7.
 --
 -- Tables:
 --   beta_requests      "Request beta access" form submissions
 --   project_enquiries  "Start a project" form submissions
---   profiles           customer accounts (My WebHub), linked to Supabase Auth
---   saved_products     apps a customer saved
 --
--- Row-level security (RLS) is on for every table. Visitors can read published
--- app details and send forms. Customers see only their own rows. Nobody reads
+-- Row-level security (RLS) is on for every table. Visitors can send forms. Nobody reads
 -- form submissions from the browser; the founder's Control Center will read
 -- them on the server with a private key (Milestone 9).
 
@@ -63,35 +60,3 @@ create policy "Anyone can send a beta request" on public.beta_requests
 
 create policy "Anyone can send a project enquiry" on public.project_enquiries
   for insert with check (state = 'new');
-
--- Customer accounts ---------------------------------------------------------
-
-create table public.profiles (
-  id uuid primary key references auth.users (id) on delete cascade,
-  display_name text,
-  created_at timestamptz not null default now()
-);
-
-create table public.saved_products (
-  user_id uuid not null references auth.users (id) on delete cascade,
-  app_id uuid not null references public.webhub_apps (id) on delete cascade,
-  created_at timestamptz not null default now(),
-  primary key (user_id, app_id)
-);
-
-alter table public.profiles enable row level security;
-alter table public.saved_products enable row level security;
-
-create policy "Customers read their own profile" on public.profiles
-  for select using (auth.uid() = id);
-create policy "Customers update their own profile" on public.profiles
-  for update using (auth.uid() = id) with check (auth.uid() = id);
-create policy "Customers create their own profile" on public.profiles
-  for insert with check (auth.uid() = id);
-
-create policy "Customers read their saved apps" on public.saved_products
-  for select using (auth.uid() = user_id);
-create policy "Customers save apps" on public.saved_products
-  for insert with check (auth.uid() = user_id);
-create policy "Customers remove saved apps" on public.saved_products
-  for delete using (auth.uid() = user_id);

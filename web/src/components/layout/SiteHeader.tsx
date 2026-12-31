@@ -1,5 +1,5 @@
 // The top bar, styled like today's header: brand on the left, navigation in the
-// middle, and the glass motion and sound buttons on the right.
+// middle, and the glass account, motion and sound buttons on the right.
 // On phones the navigation moves to its own row under the brand.
 
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { MainNav } from "./MainNav";
 import { MotionToggle } from "@/components/effects/MotionToggle";
 import { SoundToggle } from "@/components/effects/SoundToggle";
+import { AccountLink } from "./AccountLink";
 
 export function SiteHeader() {
   return (
@@ -20,6 +21,7 @@ export function SiteHeader() {
       </Link>
 
       <div className="flex items-center gap-2 justify-self-end lg:order-3">
+        <AccountLink />
         <MotionToggle compact />
         <SoundToggle compact />
       </div>

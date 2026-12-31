@@ -9,6 +9,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
+import { SaveAppButtons } from "@/components/SaveAppButtons";
 import { getProduct, getProducts, primaryAction } from "@/lib/catalogue";
 import { accentColour } from "@/lib/accents";
 import { site } from "@/lib/site";
@@ -88,6 +89,8 @@ export default async function ProductPage({ params }: Props) {
           <div className="mt-9">
             <Button href={product.destination}>{primaryAction(product.status)}</Button>
           </div>
+          {/* Save and release alerts for signed-in customers (Milestone 5) */}
+          <SaveAppButtons slug={product.slug} name={product.name} />
 
           <dl className="surface mt-12 divide-y divide-line-soft rounded-[24px]">
             {facts.map((fact) => (

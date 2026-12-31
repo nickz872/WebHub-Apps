@@ -31,13 +31,12 @@ export function ObservatoryRoom() {
         <RoomControls dim={dim} onDim={setDim} hidden={hidden} onHide={setHidden} />
       </LoungeWindow>
 
-      {/* When the controls are hidden, so is everything else: just the sky. */}
-      {!hidden && (
-        <div className="mt-6 space-y-5">
-          <CompanionPanel room="observatory" inviteLabel="Invite NickBot to invent constellations" />
-          <LeaveRoom />
-        </div>
-      )}
+      {/* When the controls are hidden, so is everything below the window: just the sky. */}
+      {/* Hidden, not removed, so a conversation with NickBot carries on when the controls come back. */}
+      <div hidden={hidden} className="mt-6 space-y-5">
+        <CompanionPanel room="observatory" inviteLabel="Invite NickBot to invent constellations" />
+        <LeaveRoom />
+      </div>
     </>
   );
 }

@@ -33,15 +33,14 @@ export function FiresideRoom() {
         <RoomControls dim={dim} onDim={setDim} hidden={hidden} onHide={setHidden} />
       </LoungeWindow>
 
-      {!hidden && (
-        <div className="mt-6 space-y-5">
-          <CompanionPanel room="fireside" inviteLabel="Invite NickBot to sit with you" />
-          <p className="max-w-[40em] text-[14px] leading-relaxed text-haze">
-            This room is private to you. Shared rooms with friends will open by invitation.
-          </p>
-          <LeaveRoom />
-        </div>
-      )}
+      {/* Hidden, not removed, so a conversation with NickBot carries on when the controls come back. */}
+      <div hidden={hidden} className="mt-6 space-y-5">
+        <CompanionPanel room="fireside" inviteLabel="Invite NickBot to sit with you" />
+        <p className="max-w-[40em] text-[14px] leading-relaxed text-haze">
+          This room is private to you. Shared rooms with friends will open by invitation.
+        </p>
+        <LeaveRoom />
+      </div>
     </>
   );
 }

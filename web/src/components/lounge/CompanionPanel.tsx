@@ -12,7 +12,7 @@
 //  4. "Dismiss NickBot" ends the session and clears the conversation.
 //     Leaving the room does the same. Nothing is saved anywhere.
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   askNickBot,
   invitations,
@@ -41,12 +41,16 @@ export function CompanionPanel({ room, inviteLabel = "Invite NickBot", getDrawin
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [farewell, setFarewell] = useState(false);
+  // Counts sessions, so a late reply from a dismissed session is thrown away.
+  const session = useRef(0);
 
   // Send the conversation so far and add NickBot's answer.
   async function ask(history: Line[], drawing?: string) {
+    const thisSession = session.current;
     setBusy(true);
     setProblem("");
     const answer = await askNickBot({ room, invitation, history, image: drawing });
+    if (thisSession !== session.current) return; // NickBot was dismissed meanwhile
     setBusy(false);
     if (answer.text) setLines([...history, { from: "nickbot", text: answer.text }]);
     else setProblem(problemText(answer.error ?? "failed"));
@@ -79,6 +83,8 @@ export function CompanionPanel({ room, inviteLabel = "Invite NickBot", getDrawin
   }
 
   function dismiss() {
+    session.current++;
+    setBusy(false);
     setStep("closed");
     setLines([]);
     setDraft("");

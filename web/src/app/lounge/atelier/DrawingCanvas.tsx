@@ -33,6 +33,8 @@ export const DrawingCanvas = forwardRef<DrawingCanvasHandle>(function DrawingCan
   useEffect(() => {
     const canvas = canvasRef.current!;
     function fit() {
+      // A hidden canvas (the Story page tab is open) has no size: keep the drawing as it is.
+      if (!canvas.clientWidth || !canvas.clientHeight) return;
       const scale = Math.min(window.devicePixelRatio || 1, 2);
       const keep = document.createElement("canvas");
       keep.width = canvas.width;

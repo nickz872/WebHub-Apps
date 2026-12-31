@@ -9,8 +9,8 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 | 1 | Architecture and bare skeleton | Done |
 | 2 | Luxury visual identity | Done |
 | 3 | Homepage and team | Done |
-| 4 | Dynamic application catalogue | In review |
-| 5 | Authentication and customer dashboard | Not started |
+| 4 | Dynamic application catalogue | Done |
+| 5 | Authentication and customer dashboard | In review |
 | 6 | Digital Lounge | Not started |
 | 7 | Boreallis and customer services | Not started |
 | 8 | WebHub Apps Store | Not started |
@@ -57,9 +57,20 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 - Pages are built once and refresh at most every 5 minutes, or right away through `/api/revalidate-catalogue/`. If the database is down, visitors keep seeing the last good pages. Without a database, the backup copy in `web/src/lib/catalogue-seed.ts` is used.
 - Still to fill in: privacy summaries for every app, and real screenshots for Hire, Master API and The Star Project. Boreallis's answers will read the same catalogue in Milestone 7.
 
+## Milestone 5: what's in place
+
+- Sign-in at `/sign-in/` with a one-time link sent by email, through Supabase Auth in the NickBot-1.0 project. No passwords. A new email address gets an account the first time its link is used.
+- My WebHub at `/account/`: messages from the studio, the apps a customer has access to (status and a link to continue, nothing more), saved apps, release alerts for each app, a place for their requests, and preferences (their name, keeping the site still on every device, and product news as its own separate choice).
+- Save and Get release alerts buttons on every app page. Visitors who aren't signed in see one quiet "Sign in" link instead; browsing and enquiries never need an account.
+- A Sign in / My WebHub button in the header.
+- `web/supabase/migrations/0003_accounts.sql` adds five tables, all starting with `webhub_`: profiles, saved apps, release alerts, app access and notifications. It changes nothing that already exists, including NickBot's own tables and sign-in settings.
+- Row-level security: each customer reads and changes only their own rows. Customers can't give themselves app access or write messages; only the studio can (Control Center, Milestone 9). Visitors who aren't signed in can't read any of it.
+- `web/supabase/tests/accounts_two_customers.sql` checks with two pretend customers that neither can see or change the other's data. It undoes itself when it finishes.
+- On previews only, "Use a sample account" opens My WebHub with pretend data kept in that browser, so the screens can be checked without signing in.
+- Beta requests and project enquiries connect to an account in Milestone 7, only through the account's verified email address.
+
 ## Waiting on a decision
 
-- **Which Supabase project holds the catalogue.** The migration has not been run anywhere yet. Until it is, the site uses the backup copy, which shows the same words.
-
+- **Switching on sign-in in NickBot-1.0.** Two steps need Nicolas's yes: running `0003_accounts.sql` there, and adding the WebHub addresses to the sign-in links Supabase allows (Authentication, URL Configuration). Until then, signing in works but My WebHub says it isn't switched on yet.
 
 - **How the new app ships.** With the homepage moved across (Milestone 3), the WebHub Apps Vercel project could switch its root folder to `web/`. Nicolas decides when. Until then the live site is unchanged. Before switching, Boreallis's live chat (`boreallis.js` and `api/agent.mjs`) needs its new home, which is planned for Milestone 7.

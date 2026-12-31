@@ -126,7 +126,7 @@ export function CompanionPanel({ room, inviteLabel = "Invite NickBot", getDrawin
             {invitations.map((option) => (
               <label
                 key={option.id}
-                className={`cursor-pointer rounded-2xl border p-3.5 transition ${
+                className={`cursor-pointer rounded-2xl border p-3.5 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-action ${
                   invitation === option.id ? "border-action bg-night-2" : "border-line-soft hover:border-line"
                 }`}
               >

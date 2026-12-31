@@ -69,7 +69,7 @@ export function SaveAppButtons({ slug, name }: { slug: string; name: string }) {
         </button>
         <button type="button" aria-pressed={!!alerts} disabled={alerts === null} onClick={() => flip("alerts")}
           className={`${buttonClass("glass")} disabled:opacity-60`}>
-          {alerts ? "Release alerts on" : "Get release alerts"}
+          {alerts ? "Release alerts on" : "Alert me about releases"}
         </button>
       </div>
       <p role="status" aria-live="polite" className="mt-3 min-h-5 text-sm text-mist">

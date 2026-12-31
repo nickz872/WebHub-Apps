@@ -17,7 +17,7 @@ export function MotionToggle({ compact = false }: { compact?: boolean }) {
       aria-pressed={!still}
       disabled={deviceIsStill}
       title={deviceIsStill ? "Your device asks for reduced motion, so the site stays still." : undefined}
-      className="glass inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-semibold transition hover:-translate-y-0.5 hover:border-[#aaaaff] disabled:cursor-not-allowed disabled:opacity-70"
+      className="glass inline-flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] font-semibold transition hover:-translate-y-0.5 hover:border-[#aaaaff] disabled:cursor-not-allowed disabled:opacity-70"
     >
       <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current stroke-[1.8]">
         {still ? (

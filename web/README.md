@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:3000. No keys are needed: without Supabase settings, pages use the placeholder catalogue in `src/lib/catalogue.ts`.
+Then open http://localhost:3000. No keys are needed: without Supabase settings, pages use the backup catalogue in `src/lib/catalogue-seed.ts`.
 
 ## Where things are
 
@@ -26,9 +26,21 @@ Then open http://localhost:3000. No keys are needed: without Supabase settings, 
 - `src/components/team/` – the team carousel: `TeamCarousel.tsx` draws the cards, `carousel.ts` moves them, `universe.ts` is the galaxy between cards and `team.css` is their look.
 - `src/lib/searchData.ts` – the search data for Google (studio, founder and AI tools), copied from today's pages.
 - `src/lib/site.ts` – the site name, navigation and homepage section order.
-- `src/lib/catalogue.ts` – the app list (moves to Supabase in Milestone 4).
+- `src/lib/catalogue.ts` – reads the published app list from Supabase. `src/lib/catalogue-seed.ts` is the backup copy used without a database.
+- `src/app/api/revalidate-catalogue/` – refreshes app pages right after a publish.
 - `src/lib/supabase/` – the database connection and table types.
-- `supabase/migrations/` – the draft database plan. Not applied to any project yet.
+- `supabase/migrations/` – the database. `0002_catalogue.sql` is the app catalogue (run it once on the chosen Supabase project). `0001_foundation.sql` is still a plan for later milestones.
+
+## The app catalogue (Milestone 4)
+
+Each app has up to three copies of its public details in Supabase: a **draft** only Nicolas sees, the **published** copy visitors see, and the **previous** published copy so a mistake can be undone.
+
+1. Edit the app's `draft` row in the `webhub_app_versions` table (Supabase dashboard for now; the Control Center later).
+2. Publish it: in the SQL editor run `select publish_webhub_app('webhub-hire');` (use the app's slug).
+3. Pages refresh within 5 minutes, or at once if `/api/revalidate-catalogue/` is called.
+4. To undo: `select restore_webhub_app('webhub-hire');`
+
+The website can only read published copies, so a draft never shows up. If the database is down, visitors keep seeing the last published pages.
 
 ## Author
 

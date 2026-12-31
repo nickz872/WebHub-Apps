@@ -1,41 +1,59 @@
-// Types for the tables in supabase/migrations/0001_foundation.sql.
+// Types for the tables in supabase/migrations/ (0002 is the catalogue, 0001 the later plan).
 // Written by hand for now. Once a Supabase project is connected, these can be
 // generated with `npx supabase gen types typescript` and replace this file.
 
 type Timestamp = string;
 
 export type ReleaseStatusRow = "available" | "beta" | "in_development";
-export type VersionState = "draft" | "published";
+// draft: still being edited. published: on the website. previous: the copy before the last publish.
+export type VersionState = "draft" | "published" | "previous";
 
 export type Database = {
   public: {
     Tables: {
-      products: {
-        Row: { id: string; slug: string; created_at: Timestamp };
-        Insert: { slug: string };
-        Update: { slug?: string };
+      webhub_apps: {
+        Row: { id: string; slug: string; sort_order: number; created_at: Timestamp };
+        Insert: { slug: string; sort_order?: number };
+        Update: { slug?: string; sort_order?: number };
         Relationships: [];
       };
-      product_versions: {
+      webhub_app_versions: {
         Row: {
           id: string;
-          product_id: string;
+          app_id: string;
           state: VersionState;
           name: string;
           summary: string;
           description: string | null;
+          audience: string | null;
           status: ReleaseStatusRow;
+          status_label: string | null;
           destination: string;
-          screenshot_url: string | null;
+          preview_url: string | null;
+          preview_alt: string | null;
+          privacy_note: string | null;
+          support_url: string | null;
           offer_terms: string | null;
+          announcement: string | null;
+          announced_on: string | null;
+          accent: "cyan" | "violet" | "magenta";
+          updated_at: Timestamp;
           published_at: Timestamp | null;
-          created_at: Timestamp;
         };
-        Insert: Omit<Database["public"]["Tables"]["product_versions"]["Row"], "id" | "created_at" | "published_at"> & {
-          published_at?: Timestamp | null;
-        };
-        Update: Partial<Database["public"]["Tables"]["product_versions"]["Insert"]>;
-        Relationships: [];
+        Insert: Omit<
+          Database["public"]["Tables"]["webhub_app_versions"]["Row"],
+          "id" | "updated_at" | "published_at"
+        >;
+        Update: Partial<Database["public"]["Tables"]["webhub_app_versions"]["Insert"]>;
+        Relationships: [
+          {
+            foreignKeyName: "webhub_app_versions_app_id_fkey";
+            columns: ["app_id"];
+            isOneToOne: false;
+            referencedRelation: "webhub_apps";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       beta_requests: {
         Row: {
@@ -76,8 +94,8 @@ export type Database = {
         Relationships: [];
       };
       saved_products: {
-        Row: { user_id: string; product_id: string; created_at: Timestamp };
-        Insert: { user_id: string; product_id: string };
+        Row: { user_id: string; app_id: string; created_at: Timestamp };
+        Insert: { user_id: string; app_id: string };
         Update: never;
         Relationships: [];
       };

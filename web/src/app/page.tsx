@@ -16,7 +16,7 @@ import { ChromeArt } from "@/components/effects/ChromeArt";
 import { BuiltWith } from "@/components/BuiltWith";
 import { TeamCarousel } from "@/components/team/TeamCarousel";
 import { homeJsonLd } from "@/lib/searchData";
-import { products } from "@/lib/catalogue";
+import { getProducts } from "@/lib/catalogue";
 import { site } from "@/lib/site";
 
 // The same title, description and sharing picture as today's homepage.
@@ -45,7 +45,12 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export default function HomePage() {
+// The app cards come from the catalogue (Supabase, or the backup copy).
+// The page is kept and refreshed at most every 5 minutes, or right after a publish.
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const products = await getProducts();
   return (
     <>
       {/* Search data for Google: the studio, its founder and the AI tools it works with */}

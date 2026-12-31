@@ -8,8 +8,8 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 |---|-----------|--------|
 | 1 | Architecture and bare skeleton | Done |
 | 2 | Luxury visual identity | Done |
-| 3 | Homepage and team | In review |
-| 4 | Dynamic application catalogue | Not started |
+| 3 | Homepage and team | Done |
+| 4 | Dynamic application catalogue | In review |
 | 5 | Authentication and customer dashboard | Not started |
 | 6 | Digital Lounge | Not started |
 | 7 | Boreallis and customer services | Not started |
@@ -47,6 +47,19 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 - Old addresses still work: `/#apps`, `/#team`, `/#about`, `/team`, profile links like `/#claude` or `/team#claude`, `/boreallis/` and `/nicolas-zapater-lamadrid/`.
 - The homepage keeps today's title, description, sharing picture and search data (founder credit included). The new app still asks search engines not to list it until launch (Milestone 10).
 
+## Milestone 4: what's in place
+
+- The catalogue lives in Supabase: `web/supabase/migrations/0002_catalogue.sql` adds `webhub_apps` and `webhub_app_versions`. It only adds tables, so it is safe in a project other apps already use.
+- Each app has a draft, a published and a previous copy. `publish_webhub_app(slug)` publishes a draft; `restore_webhub_app(slug)` puts the previous copy back. Only the private service key can run them.
+- Row-level security: the website can read published copies only. A draft app has no card and no page.
+- The homepage cards, `/apps/` and every app page read the same published details, so they always agree. Each page shows its status in the studio's words, who it's for, the offer, privacy, support and one action: Open app, Request beta access or Get updates.
+- `/apps/` adds Launch news from each app's announcement.
+- Pages are built once and refresh at most every 5 minutes, or right away through `/api/revalidate-catalogue/`. If the database is down, visitors keep seeing the last good pages. Without a database, the backup copy in `web/src/lib/catalogue-seed.ts` is used.
+- Still to fill in: privacy summaries for every app, and real screenshots for Hire, Master API and The Star Project. Boreallis's answers will read the same catalogue in Milestone 7.
+
 ## Waiting on a decision
+
+- **Which Supabase project holds the catalogue.** The migration has not been run anywhere yet. Until it is, the site uses the backup copy, which shows the same words.
+
 
 - **How the new app ships.** With the homepage moved across (Milestone 3), the WebHub Apps Vercel project could switch its root folder to `web/`. Nicolas decides when. Until then the live site is unchanged. Before switching, Boreallis's live chat (`boreallis.js` and `api/agent.mjs`) needs its new home, which is planned for Milestone 7.

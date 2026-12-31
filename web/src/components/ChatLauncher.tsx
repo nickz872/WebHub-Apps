@@ -43,8 +43,32 @@ export function ChatLauncher() {
       },
       { rootMargin: "-82% 0px 0px 0px" },
     );
-    document.querySelectorAll("[data-keep-clear]").forEach((el) => watcher.observe(el));
+    // Watch every marked element on the page, including ones that appear later
+    // (for example the form coming back after "Try the form again").
+    const watched = new Set<Element>();
+    function scan() {
+      document.querySelectorAll("[data-keep-clear]").forEach((el) => {
+        if (!watched.has(el)) {
+          watched.add(el);
+          watcher.observe(el);
+        }
+      });
+      // Forget elements that have left the page, so they can't keep the button hidden.
+      for (const el of watched) {
+        if (!el.isConnected) {
+          watched.delete(el);
+          visible.delete(el);
+          watcher.unobserve(el);
+        }
+      }
+      setBlocked(visible.size > 0);
+    }
+    scan();
+    const pageChanges = new MutationObserver(scan);
+    pageChanges.observe(document.body, { childList: true, subtree: true });
+
     return () => {
+      pageChanges.disconnect();
       watcher.disconnect();
       setBlocked(false);
     };

@@ -242,17 +242,17 @@
   .card:not(.on) .ring {
     animation-play-state: paused;
   }
-  .interactive .card:not(.on) .txt {
+  &.interactive .card:not(.on) .txt {
     opacity: 0;
   }
-  .interactive .card:not(.on) .portrait {
+  &.interactive .card:not(.on) .portrait {
     position: absolute;
     inset: 0;
   }
-  .interactive .card:not(.on) .sys {
+  &.interactive .card:not(.on) .sys {
     width: min(70%, 42cqh);
   }
-  .interactive .card.on .txt {
+  &.interactive .card.on .txt {
     transition: opacity 0.3s;
   }
   .paused .chip[aria-current='true'] .p {

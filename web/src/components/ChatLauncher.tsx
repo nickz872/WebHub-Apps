@@ -11,11 +11,22 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+// Any button on the site can open the chat by sending this event
+// (the "Try her now" button on /boreallis/ does).
+export const OPEN_CHAT_EVENT = "webhub-open-chat";
+
 export function ChatLauncher() {
   const [open, setOpen] = useState(false);
   const [typing, setTyping] = useState(false);
   const [blocked, setBlocked] = useState(false);
   const pathname = usePathname(); // re-check the page after moving to another one
+
+  // Open when another part of the page asks.
+  useEffect(() => {
+    const openChat = () => setOpen(true);
+    window.addEventListener(OPEN_CHAT_EVENT, openChat);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, openChat);
+  }, []);
 
   // Hide while a text field, menu or text box has focus.
   useEffect(() => {

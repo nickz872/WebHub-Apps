@@ -3,7 +3,8 @@
 // On phones the navigation moves to its own row under the brand.
 
 import Link from "next/link";
-import { mainNav, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { MainNav } from "./MainNav";
 import { MotionToggle } from "@/components/effects/MotionToggle";
 import { SoundToggle } from "@/components/effects/SoundToggle";
 
@@ -23,16 +24,7 @@ export function SiteHeader() {
         <SoundToggle compact />
       </div>
 
-      <nav
-        aria-label="Main"
-        className="col-span-2 -mx-1 flex gap-x-6 overflow-x-auto px-1 text-sm font-semibold text-[#babaca] lg:col-span-1 lg:order-2 lg:gap-x-9"
-      >
-        {mainNav.map((link) => (
-          <Link key={link.href} href={link.href} className="whitespace-nowrap py-2.5 transition hover:text-ink">
-            {link.label}
-          </Link>
-        ))}
-      </nav>
+      <MainNav />
     </header>
   );
 }

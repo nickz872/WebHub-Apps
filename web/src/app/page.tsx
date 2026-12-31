@@ -1,21 +1,56 @@
 // The homepage. Sections follow the order in the brief:
 // Opening → Featured app → All apps → Digital Lounge → Meet the team → Founder's note → Start a project.
 //
-// Milestone 2 gives every section its final look. Milestone 3 brings over the
-// real team carousel and founder's note; Milestone 4 makes the apps come from Supabase.
+// Milestone 2 gave every section its final look. Milestone 3 brings over today's
+// homepage: the "Built with AI" strips, the seven-card team carousel and the
+// founder's note, plus the page title, sharing details and search data.
+// Milestone 4 makes the apps come from Supabase.
 
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { ProductCard } from "@/components/ProductCard";
 import { FeaturedBoreallis } from "@/components/FeaturedBoreallis";
 import { ChromeArt } from "@/components/effects/ChromeArt";
+import { BuiltWith } from "@/components/BuiltWith";
+import { TeamCarousel } from "@/components/team/TeamCarousel";
+import { homeJsonLd } from "@/lib/searchData";
 import { products } from "@/lib/catalogue";
 import { site } from "@/lib/site";
+
+// The same title, description and sharing picture as today's homepage.
+const description =
+  "Discover WebHub Apps, an independent studio creating web apps with human imagination and AI. Explore WebHub Hire, WebHub Master API and The Star Project.";
+
+export const metadata: Metadata = {
+  title: { absolute: "WebHub Apps · Independent App Studio" },
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "WebHub Apps",
+    title: "WebHub Apps · Independent App Studio",
+    description: "Human imagination and AI, working together to build useful apps for everyday life.",
+    url: "/",
+    images: [
+      {
+        url: "/team/assets/share.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Meet the WebHub Apps team, with the chrome W logo in space",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
+};
 
 export default function HomePage() {
   return (
     <>
+      {/* Search data for Google: the studio, its founder and the AI tools it works with */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
+
       {/* Opening: headline on the left, chrome W on the right.
           On phones the words and the action come first, the artwork after. */}
       <section
@@ -45,6 +80,9 @@ export default function HomePage() {
 
         <ChromeArt className="mx-auto w-[min(100%,470px)] lg:-mr-[12%] lg:w-[118%] lg:max-w-none" />
       </section>
+
+      {/* The AI collaborators and the studio's tools, as on today's homepage */}
+      <BuiltWith />
 
       {/* Featured app: one product gets the full width */}
       <section id="featured" aria-label="Featured app" className="scroll-mt-24 py-12 sm:py-20">
@@ -84,28 +122,34 @@ export default function HomePage() {
         </Link>
       </Section>
 
-      <Section
-        id="team"
-        eyebrow="Meet the team"
-        title={
-          <>
-            One human, <span className="text-signature">six AI collaborators</span>.
-          </>
-        }
-        intro="The seven-card team carousel moves here from today's homepage in Milestone 3, with swipe, keyboard controls and the full introductions."
-      />
+      {/* Meet the team: the seven-card carousel from today's homepage */}
+      <Section id="team" eyebrow="Human and AI collaboration" title="Meet the team">
+        <TeamCarousel />
+      </Section>
 
-      <Section id="about" eyebrow="Founder's note" title="Built with care, one app at a time.">
+      {/* The founder's note, word for word from today's homepage */}
+      <Section id="about" eyebrow="A note from the founder" title="A new beginning.">
         <div className="surface max-w-3xl rounded-[24px] p-8 sm:p-10">
-          <p className="lead text-ink/90">
-            Nicolas&apos;s personal note arrives in Milestone 3. It sits on a solid panel like this one, so long text
-            is always easy to read.
-          </p>
-          <p className="mt-6">
-            <Link href={site.founderPage} className="font-semibold text-action underline-offset-[6px] hover:underline">
-              Read Nicolas&apos;s full biography
-            </Link>
-          </p>
+          <div className="lead space-y-5 text-ink/90">
+            <p>
+              I&rsquo;m Nicolas Zapater-Lamadrid, the founder of WebHub Apps. I&rsquo;m a self-taught web developer,
+              and I started this studio to see how far I could take an idea with a little curiosity and some help
+              from AI.
+            </p>
+            <p>
+              I work with AI tools to sketch out ideas, write code and check the results from different angles. I
+              decide what to build, test it myself and take responsibility for what we release.
+            </p>
+            <p>Thanks for being here at the start.</p>
+          </div>
+          <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+            <Button href={site.founderPage} variant="glass">
+              About Nicolas
+            </Button>
+            <Button href="/#team" variant="quiet">
+              Meet the team
+            </Button>
+          </div>
         </div>
       </Section>
 

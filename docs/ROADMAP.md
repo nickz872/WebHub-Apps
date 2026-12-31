@@ -7,8 +7,8 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 | # | Milestone | Status |
 |---|-----------|--------|
 | 1 | Architecture and bare skeleton | Done |
-| 2 | Luxury visual identity | In review |
-| 3 | Homepage and team | Not started |
+| 2 | Luxury visual identity | Done |
+| 3 | Homepage and team | In review |
 | 4 | Dynamic application catalogue | Not started |
 | 5 | Authentication and customer dashboard | Not started |
 | 6 | Digital Lounge | Not started |
@@ -35,6 +35,18 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 - The chat button in the corner hides while someone types in a form, and while anything marked `data-keep-clear` sits under it.
 - `/design/` shows the whole system on one page.
 
+## Milestone 3: what's in place
+
+- Today's homepage, moved into the new design word for word: the headline, the "Built with AI" and "Technology" strips, the app cards (with the same descriptions), and the founder's note "A new beginning." with its links to About Nicolas and the team.
+- The seven-card Meet the Team carousel with every full introduction unchanged. Its words live in `web/src/lib/team.ts`, its looks in `web/src/components/team/team.css`, and its movement in `web/src/components/team/carousel.ts` (a line-by-line port of `team/team.js`).
+- The carousel still swipes, follows the arrow keys and profile buttons, plays by itself, pauses when a card is opened or scrolls out of view, and closes a card with Escape. In still mode it never plays by itself.
+- The galaxy between cards (`web/src/components/team/universe.ts`, from `team/universe.js`) only loads when the carousel comes into view, and never in still mode.
+- Every name, role and introduction is in the page itself, so it can be read even if scripts don't load.
+- The chat button steps aside from the carousel controls.
+- Nicolas's biography at `/nicolas-zapater-lamadrid/` and Boreallis's page at `/boreallis/`, with the same words, links, beta offer and search data as today. "Try her now" opens the chat panel, which stays a preview until Milestone 7.
+- Old addresses still work: `/#apps`, `/#team`, `/#about`, `/team`, profile links like `/#claude` or `/team#claude`, `/boreallis/` and `/nicolas-zapater-lamadrid/`.
+- The homepage keeps today's title, description, sharing picture and search data (founder credit included). The new app still asks search engines not to list it until launch (Milestone 10).
+
 ## Waiting on a decision
 
-- **How the new app ships.** When the homepage has moved across (Milestone 3), the WebHub Apps Vercel project can switch its root folder to `web/`. Until then the live site is unchanged.
+- **How the new app ships.** With the homepage moved across (Milestone 3), the WebHub Apps Vercel project could switch its root folder to `web/`. Nicolas decides when. Until then the live site is unchanged. Before switching, Boreallis's live chat (`boreallis.js` and `api/agent.mjs`) needs its new home, which is planned for Milestone 7.

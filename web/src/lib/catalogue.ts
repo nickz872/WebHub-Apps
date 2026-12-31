@@ -1,4 +1,6 @@
-// The app catalogue. For now this is a short placeholder list written by hand.
+// The app catalogue. For now this is a short list written by hand.
+// The summaries of Hire, Master API and The Star Project are word for word from
+// the app cards on today's homepage (Milestone 3).
 // In Milestone 4 the same shape comes from Supabase (the `products` table),
 // and this list becomes the fallback if the database can't be reached.
 
@@ -40,7 +42,7 @@ export const products: Product[] = [
   {
     slug: "webhub-master-api",
     name: "WebHub Master API",
-    summary: "Organize API keys by project and build the .env file an app needs.",
+    summary: "Organize API keys by project, keep them in an encrypted vault and build a .env file for your app.",
     status: "in_development",
     destination: "https://master-api.webhubapps.com/",
     audience: "Developers who juggle API keys across several projects.",
@@ -49,7 +51,7 @@ export const products: Product[] = [
   {
     slug: "the-star-project",
     name: "The Star Project",
-    summary: "A digital advocate for hard situations, and a feed that celebrates acts of kindness.",
+    summary: "Get help navigating life’s challenges with a digital advocate and celebrate acts of kindness on the Star Feed.",
     status: "in_development",
     destination: "https://starproject.webhubapps.com/",
     audience: "Anyone who needs an advocate, and anyone who wants to celebrate kindness.",

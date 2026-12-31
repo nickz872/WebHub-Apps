@@ -356,8 +356,11 @@ export function startCarousel(team: HTMLElement): () => void {
   fit();
   show();
   if (profileIndex() >= 0) {
-    if (document.readyState === "complete") requestAnimationFrame(selectLinkedProfile);
-    else addEventListener("load", selectLinkedProfile, { ...listen, once: true });
+    // The browser first jumps to the card itself (it has the same id as the link);
+    // a moment later we scroll to the top of the team section so the whole card shows.
+    const later = () => setTimeout(() => !stopped && selectLinkedProfile(), 150);
+    if (document.readyState === "complete") later();
+    else addEventListener("load", later, { ...listen, once: true });
   }
 
   // Stop everything (called when the visitor leaves the page).

@@ -23,6 +23,7 @@ insert into refs select 'ana-beta', * from public.submit_webhub_request('beta', 
 insert into refs select 'ana-beta-again', * from public.submit_webhub_request('beta', 'Ana', 'ana@example.test', 'Asking again.', 'boreallis');
 insert into refs select 'ben-support', * from public.submit_webhub_request('support', 'Ben', 'ben@example.test', 'The page will not load.', 'webhub-hire', null, null, 'Something isn''t working');
 insert into refs select 'ben-support-again', * from public.submit_webhub_request('support', 'Ben', 'ben@example.test', 'The page will not load.', 'webhub-hire', null, null, 'Something isn''t working');
+insert into refs select 'ben-support-other-app', * from public.submit_webhub_request('support', 'Ben', 'ben@example.test', 'The page will not load.', 'webhub-master-api', null, null, 'Something isn''t working');
 insert into refs select 'cleo-project', * from public.submit_webhub_request('project', 'Cleo', 'cleo@example.test', 'A booking app.', null, null, null, null, 'My customers');
 
 do $$
@@ -35,10 +36,13 @@ begin
   if (select reference from refs where who = 'ben-support') <> (select reference from refs where who = 'ben-support-again') then
     raise exception 'FAILED: the same support message twice got two references';
   end if;
+  if (select reference from refs where who = 'ben-support') = (select reference from refs where who = 'ben-support-other-app') then
+    raise exception 'FAILED: the same message about another app was treated as a duplicate';
+  end if;
   if (select state from public.webhub_requests where reference = (select reference from refs where who = 'ana-beta')) <> 'pending' then
     raise exception 'FAILED: a beta request didn''t start as pending';
   end if;
-  if (select count(*) from public.webhub_requests) <> 3 then raise exception 'FAILED: expected 3 saved requests'; end if;
+  if (select count(*) from public.webhub_requests) <> 4 then raise exception 'FAILED: expected 4 saved requests'; end if;
   if (select news_opt_in from public.webhub_requests where kind = 'project') then raise exception 'FAILED: news was on without a yes'; end if;
 end $$;
 
@@ -88,8 +92,8 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-4000-a000-0000000
 select set_config('request.jwt.claim.sub', '00000000-0000-4000-a000-0000000000b1', true);
 do $$
 begin
-  if (select count(*) from public.webhub_requests) <> 1 or (select kind from public.webhub_requests) <> 'support' then
-    raise exception 'FAILED: Ben should see only his support request';
+  if (select count(*) from public.webhub_requests) <> 2 or exists (select 1 from public.webhub_requests where kind <> 'support') then
+    raise exception 'FAILED: Ben should see only his two support requests';
   end if;
 end $$;
 

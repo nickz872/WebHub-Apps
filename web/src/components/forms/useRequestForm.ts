@@ -12,7 +12,10 @@
 
 import { useRef, useState } from "react";
 import { checkFields, cleanFields, type FieldErrors, type RequestError, type RequestKind } from "@/lib/requests/rules";
-import { demoAllowed } from "@/lib/account";
+
+// Only branch previews and local work may show a sample. A live site that lost
+// its database settings shows the "nothing was sent" message instead.
+const sampleAllowed = process.env.NEXT_PUBLIC_VERCEL_ENV === "preview" || process.env.NODE_ENV === "development";
 
 export type Sent = { reference: string; duplicate: boolean; sample: boolean; email: string };
 
@@ -52,7 +55,7 @@ export function useRequestForm(kind: RequestKind) {
       const result = await response.json().catch(() => ({ ok: false, error: "failed" }));
       if (result.ok && typeof result.reference === "string") {
         setSent({ reference: result.reference, duplicate: !!result.duplicate, sample: false, email: fields.email });
-      } else if (result.error === "not_connected" && demoAllowed) {
+      } else if (result.error === "not_connected" && sampleAllowed) {
         setSent({ reference: "WH-SAMPLE", duplicate: false, sample: true, email: fields.email });
       } else {
         if (result.error === "invalid" && result.fields) {

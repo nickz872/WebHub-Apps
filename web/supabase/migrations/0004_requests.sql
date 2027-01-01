@@ -74,8 +74,8 @@ grant select (reference, kind, app_slug, subject, state, created_at, updated_at)
 -- Returns the reference and whether it was already sent before (a duplicate).
 --   beta:             one open request per email address and app. Asking again
 --                     while it's still pending gives back the same reference.
---   project, support: the same message from the same email within 24 hours
---                     gives back the same reference.
+--   project, support: the same message, app and topic from the same email
+--                     within 24 hours gives back the same reference.
 -- More than 10 requests of one kind from one email address in a day is refused.
 
 create or replace function public.submit_webhub_request(
@@ -112,6 +112,8 @@ begin
     select r.reference into v_existing from public.webhub_requests r
     where r.kind = p_kind and lower(r.email) = v_email
       and r.message = trim(p_message) and r.created_at > now() - interval '24 hours'
+      and r.app_slug is not distinct from p_app_slug
+      and r.subject is not distinct from nullif(trim(p_subject), '')
     order by r.created_at limit 1;
   end if;
   if v_existing is not null then

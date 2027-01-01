@@ -146,7 +146,8 @@ async function getReply(history) {
     signal: AbortSignal.timeout(30000),
   });
   if (r.status === 429) return 'I’ve reached my limit for the moment. Please try again a little later.';
-  if (r.status === 503) return 'I’m not connected yet, so I can’t answer questions today. Please come back soon!';
+  if (r.status === 503) return {text: 'I’m not connected yet, so I can’t answer questions today. You can still send a beta request or ask for help here.',
+    actions: [{label: 'Request beta access', href: '/boreallis/#beta'}, {label: 'Get help', href: '/support/'}]};
   if (!r.ok) throw new Error('agent ' + r.status);
   const out = await r.json();
   if (!out.text) throw new Error('empty reply');

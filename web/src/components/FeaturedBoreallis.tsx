@@ -116,7 +116,8 @@ export function FeaturedBoreallis() {
             height={797}
             className="pointer-events-none absolute -right-4 -top-14 z-10 w-28 animate-[float_6s_ease-in-out_infinite_alternate] mix-blend-screen sm:-top-16 sm:w-36"
           />
-          <div className="glass sheen relative rounded-[28px] p-4 shadow-[0_0_60px_#629aff1f] sm:p-6">
+          {/* data-keep-clear: the chat in the corner steps aside so it never covers this panel */}
+          <div data-keep-clear className="glass sheen relative rounded-[28px] p-4 shadow-[0_0_60px_#629aff1f] sm:p-6">
             <div className="flex items-baseline gap-3 border-b border-line-soft pb-3 pr-24">
               <p className="text-sm font-semibold text-ink">Boreallis</p>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-haze">Try her here</p>

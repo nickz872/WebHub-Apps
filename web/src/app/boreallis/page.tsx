@@ -159,8 +159,8 @@ export default async function BoreallisPage() {
           Free for the first <span className="text-signature">5&nbsp;businesses.</span>
         </h2>
         <p className="lead mx-auto mt-6 max-w-[38em]">
-          The beta is for owners who have a website and don’t want to deal with code. Setup and chat are free during
-          the beta. All we ask is that you finish the four steps and tell us what to improve.
+          The beta is for owners who have a website and don’t want to deal with code. All we ask is that you finish
+          the four steps and tell us what to improve.
         </p>
         {product?.offerTerms && <p className="mx-auto mt-4 max-w-[38em] text-mist">{product.offerTerms}</p>}
         <div className="mx-auto mt-10 max-w-[760px]">

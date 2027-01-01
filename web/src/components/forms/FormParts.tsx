@@ -149,7 +149,7 @@ type ConfirmationProps = {
 /** Shown only after the server confirms the save (or, on previews, a labelled sample). */
 export function Confirmation({ sent, title, duplicateTitle, next, onAgain, againLabel = "Send another" }: ConfirmationProps) {
   return (
-    <div role="status" className="surface rounded-[28px] p-8 sm:p-10">
+    <div role="status" className="surface rounded-[28px] p-8 text-left sm:p-10">
       <p className="eyebrow">{sent.sample ? "Preview sample: nothing was saved" : "Received"}</p>
       <h2 className="heading mt-5">{sent.duplicate && duplicateTitle ? duplicateTitle : title}</h2>
       <p className="lead mt-4">

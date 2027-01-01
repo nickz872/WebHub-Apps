@@ -1,14 +1,13 @@
 "use client";
 
-// "Try her now": opens the chat button in the corner of the page.
-// The chat panel is still a preview until Milestone 7 connects Boreallis herself.
+// "Try her now": opens Boreallis's live chat in the corner of the page.
 
 import { buttonClass } from "@/components/ui/Button";
-import { OPEN_CHAT_EVENT } from "@/components/ChatLauncher";
+import { openBoreallis } from "@/components/BoreallisWidget";
 
 export function TryButton() {
   return (
-    <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CHAT_EVENT))} className={buttonClass("primary")}>
+    <button type="button" onClick={openBoreallis} className={buttonClass("primary")}>
       Try her now
     </button>
   );

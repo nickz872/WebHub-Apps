@@ -10,6 +10,7 @@ import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { SaveAppButtons } from "@/components/SaveAppButtons";
+import { BetaRequestForm } from "@/components/forms/BetaRequestForm";
 import { getProduct, getProducts, primaryAction } from "@/lib/catalogue";
 import { accentColour } from "@/lib/accents";
 import { site } from "@/lib/site";
@@ -38,16 +39,25 @@ export default async function ProductPage({ params }: Props) {
   if (!product) notFound();
   const accent = accentColour[product.accent];
 
-  // Support: the app's own support page if it has one, otherwise the studio's email.
+  // Support: the app's own support page if it has one, otherwise our support form (Milestone 7).
   const support = product.supportUrl ? (
     <a href={product.supportUrl} className={linkStyle}>
       Get help with {product.name}
     </a>
   ) : (
-    <a href={`mailto:${site.contactEmail}`} className={linkStyle}>
-      {site.contactEmail}
-    </a>
+    <>
+      <Link href={`/support/?app=${product.slug}`} className={linkStyle}>
+        Get help with {product.name}
+      </Link>{" "}
+      or write to{" "}
+      <a href={`mailto:${site.contactEmail}`} className={linkStyle}>
+        {site.contactEmail}
+      </a>
+    </>
   );
+
+  // An app in beta takes requests right on this page, further down.
+  const inBeta = product.status === "beta";
 
   // The small facts down the side of the page. Empty ones say plainly that they're coming.
   const facts = [
@@ -87,7 +97,7 @@ export default async function ProductPage({ params }: Props) {
             <p className="mt-5 max-w-[34em] text-[16px] leading-relaxed text-mist">{product.description}</p>
           )}
           <div className="mt-9">
-            <Button href={product.destination}>{primaryAction(product.status)}</Button>
+            <Button href={inBeta ? "#beta" : product.destination}>{primaryAction(product.status)}</Button>
           </div>
           {/* Save and release alerts for signed-in customers (Milestone 5) */}
           <SaveAppButtons slug={product.slug} name={product.name} />
@@ -122,6 +132,21 @@ export default async function ProductPage({ params }: Props) {
           </figcaption>
         </figure>
       </div>
+
+      {inBeta && (
+        <section id="beta" aria-labelledby="beta-title" className="mt-20 scroll-mt-24 border-t border-line-soft pt-16">
+          <p className="eyebrow">Beta</p>
+          <h2 id="beta-title" className="heading mt-5">
+            Request beta access
+          </h2>
+          <p className="lead mt-4 max-w-[34em]">
+            Tell us about your business. Nicolas reviews every request and replies by email.
+          </p>
+          <div className="mt-10 max-w-[760px]">
+            <BetaRequestForm appSlug={product.slug} appName={product.name} offerTerms={product.offerTerms} />
+          </div>
+        </section>
+      )}
     </article>
   );
 }

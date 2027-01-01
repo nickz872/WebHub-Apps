@@ -11,8 +11,8 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 | 3 | Homepage and team | Done |
 | 4 | Dynamic application catalogue | Done |
 | 5 | Authentication and customer dashboard | Done |
-| 6 | Digital Lounge | In review |
-| 7 | Boreallis and customer services | Not started |
+| 6 | Digital Lounge | Done |
+| 7 | Boreallis and customer services | In review |
 | 8 | WebHub Apps Store | Not started |
 | 9 | Founder's Control Center | Not started |
 | 10 | Comprehensive testing and production launch | Not started |
@@ -80,8 +80,25 @@ The new app lives in `web/`; today's live site stays in the top folder until it 
 - No new database tables and no accounts needed. The chat button stays out of the Lounge.
 - Shared rooms with friends (who's present, mute, block, report, leave, consent before publishing anything made together) open by invitation later, as planned in Milestone 7.
 
+## Milestone 7: what's in place
+
+- Boreallis's live chat moved into the new site: the same glowing widget from today's site (`web/public/boreallis.js`, with voice and typed chat) and her server route at the same address, `/api/agent` (`web/src/app/api/agent/route.ts`), with the same rules and limits. It shows on every page except the Lounge.
+- Her facts about the apps now come from the published catalogue (`web/src/lib/boreallis/facts.ts`), so she always agrees with the app pages. The studio facts that aren't in the catalogue (founder, contact, how her beta works) are written once in that same file.
+- She can point to a form: under an answer she can show a button like "Request beta access", "Start a project" or "Get help", and it opens the page without closing the chat. She says plainly that a beta request stays pending until Nicolas approves it, and that she can't see anyone's request.
+- The homepage Boreallis panel is a real conversation now: ask "How do I join the beta?" or type a question, and follow her answer to the form. Where she isn't connected, the beta question gets a clearly labelled sample answer.
+- Three forms that really send: **Request beta access** (on `/boreallis/#beta` and on the app page of any app in beta), **Start a project** (`/start-a-project/`) and a new **Get help** page (`/support/`, with `?app=` to pick the app; every app page links to it).
+- A success screen with a reference number appears only after the database confirms the save. A beta request's screen says it's pending and that sending it doesn't reserve a place. If anything fails, the answers stay in the form and the visitor can try again or email the studio.
+- Spam protection: the form must come from this website, a hidden field catches bots, a form sent within 2 seconds of opening the page is refused, each visitor can send 5 a minute and 20 a day, and each email address 10 of a kind a day. The same request twice gives back the same reference number instead of a second request.
+- News is its own unticked box on every form, saved separately from the request.
+- `web/supabase/migrations/0004_requests.sql` adds one table, `webhub_requests`, and the function that saves forms. Only the website's server (with the private key) can save; nobody can write to it from a browser. It replaces the never-used draft `0001_foundation.sql`.
+- My WebHub's "Your requests" now lists each request sent with the customer's verified email: its reference, what it was about and where it stands (never the message text or contact details). `web/supabase/tests/requests_privacy.sql` checks this with pretend customers and undoes itself.
+- On previews, a form that isn't connected to the database shows a sample confirmation labelled "Preview sample: nothing was saved". The live site never does.
+- Not in this milestone: shared Fireside and Atelier rooms with friends (who's present, mute, block, report, consent). They stay private to each visitor until Nicolas asks for them.
+
 ## Waiting on a decision
 
-- **Connecting NickBot in the Lounge.** NickBot answers only once `ANTHROPIC_API_KEY` is added to the Vercel project that serves the new site. Each message costs a little on the AI account, so this waits for Nicolas's yes.
+- **Connecting NickBot and Boreallis.** Both answer only once `ANTHROPIC_API_KEY` is added to the Vercel project that serves the new site. Each message costs a little on the AI account, so this waits for Nicolas's yes.
 
-- **How the new app ships.** With the homepage moved across (Milestone 3), the WebHub Apps Vercel project could switch its root folder to `web/`. Nicolas decides when. Until then the live site is unchanged. Before switching, Boreallis's live chat (`boreallis.js` and `api/agent.mjs`) needs its new home, which is planned for Milestone 7.
+- **Switching on the forms.** Forms save once `0004_requests.sql` is run in NickBot-1.0 and the private Supabase server key is added to the Vercel project as `SUPABASE_SERVICE_ROLE_KEY`. Both wait for Nicolas's yes.
+
+- **How the new app ships.** With the homepage moved across (Milestone 3), the WebHub Apps Vercel project could switch its root folder to `web/`. Nicolas decides when. Until then the live site is unchanged. Boreallis's live chat now has its home in the new app (Milestone 7), so nothing on today's site would be lost by switching.

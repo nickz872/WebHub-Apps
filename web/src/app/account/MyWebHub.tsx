@@ -8,7 +8,7 @@
 //   3. Your apps: access the studio gave them, with a link to continue
 //   4. Saved apps
 //   5. Release alerts: one switch per app
-//   6. Your requests (beta requests and enquiries arrive with the forms in Milestone 7)
+//   6. Your requests (beta requests, enquiries and support messages sent with their verified email)
 //   7. Preferences: name, calm motion, product news
 //
 // Each change is saved straight away and shown at once. If saving fails, the
@@ -30,6 +30,22 @@ const accessLabels: Record<AccessStatus, string> = {
   paused: "Paused",
   ended: "Ended",
 };
+
+const requestStates: Record<string, string> = {
+  pending: "Pending review",
+  approved: "Approved",
+  declined: "Not this time",
+  new: "Received",
+  in_progress: "In progress",
+  replied: "Replied by email",
+  closed: "Closed",
+};
+
+function requestTitle(kind: "beta" | "project" | "support", app?: string, subject?: string | null) {
+  if (kind === "beta") return `Beta request${app ? ` for ${app}` : ""}`;
+  if (kind === "project") return "Project enquiry";
+  return `Support: ${subject ?? "message"}${app ? ` (${app})` : ""}`;
+}
 
 export function MyWebHub({ products }: { products: AppInfo[] }) {
   const account = useAccount();
@@ -295,10 +311,28 @@ export function MyWebHub({ products }: { products: AppInfo[] }) {
         </Panel>
 
         <Panel title="Your requests">
-          <Empty>
-            Beta requests and project enquiries you send with {dash.email} will show here, with their reference numbers
-            and replies. They connect to your account only through this verified email address.
-          </Empty>
+          {dash.requests.length === 0 ? (
+            <Empty>
+              Beta requests, project enquiries and support messages you send with {dash.email} will show here, with their
+              reference numbers. They connect to your account only through this verified email address.
+            </Empty>
+          ) : (
+            <ul className="divide-y divide-line-soft">
+              {dash.requests.map((r) => (
+                <li key={r.reference} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-4">
+                  <div>
+                    <p className="font-semibold text-ink">
+                      {requestTitle(r.kind, r.appSlug ? appBySlug(r.appSlug)?.name : undefined, r.subject)}
+                    </p>
+                    <p className="text-sm text-[#8b8ea8]">
+                      {r.reference} · sent {new Date(r.createdAt).toLocaleDateString()}
+                    </p>
+                  </div>
+                  <p className="text-sm font-semibold text-mist">{requestStates[r.state] ?? r.state}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </Panel>
 
         <Preferences

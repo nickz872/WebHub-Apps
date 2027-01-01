@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { site } from "@/lib/site";
 import { motionBootScript } from "@/lib/motionBoot";
 import { StarField } from "@/components/effects/StarField";
-import { ChatLauncher } from "@/components/ChatLauncher";
+import { BoreallisWidget } from "@/components/BoreallisWidget";
 import "./globals.css";
 
 // Plus Jakarta Sans, the same font file today's site uses.
@@ -57,7 +57,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </main>
         <SiteFooter />
-        <ChatLauncher />
+        {/* Boreallis's live chat in the corner (hidden in the Lounge) */}
+        <BoreallisWidget />
       </body>
     </html>
   );

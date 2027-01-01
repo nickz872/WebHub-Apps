@@ -1,4 +1,4 @@
-// Types for the tables in supabase/migrations/ (0002 is the catalogue, 0003 My WebHub, 0001 the later plan).
+// Types for the tables in supabase/migrations/ (0002 is the catalogue, 0003 My WebHub, 0004 the forms).
 // Written by hand for now. Once a Supabase project is connected, these can be
 // generated with `npx supabase gen types typescript` and replace this file.
 
@@ -57,36 +57,20 @@ export type Database = {
           },
         ];
       };
-      beta_requests: {
+      // Milestone 7: forms (supabase/migrations/0004_requests.sql).
+      // Customers can read only these columns, and only for their verified email.
+      webhub_requests: {
         Row: {
-          id: string;
           reference: string;
-          product_slug: string;
-          name: string;
-          email: string;
-          website: string | null;
-          message: string | null;
-          state: "pending" | "approved" | "declined";
+          kind: "beta" | "project" | "support";
+          app_slug: string | null;
+          subject: string | null;
+          state: "pending" | "approved" | "declined" | "new" | "in_progress" | "replied" | "closed";
           created_at: Timestamp;
+          updated_at: Timestamp;
         };
-        Insert: { product_slug: string; name: string; email: string; website?: string | null; message?: string | null };
-        Update: { state?: "pending" | "approved" | "declined" };
-        Relationships: [];
-      };
-      project_enquiries: {
-        Row: {
-          id: string;
-          reference: string;
-          problem: string;
-          audience: string;
-          name: string;
-          email: string;
-          marketing_consent: boolean;
-          state: "new" | "replied" | "closed";
-          created_at: Timestamp;
-        };
-        Insert: { problem: string; audience: string; name: string; email: string; marketing_consent?: boolean };
-        Update: { state?: "new" | "replied" | "closed" };
+        Insert: never; // only the server's submit_webhub_request() writes requests
+        Update: never;
         Relationships: [];
       };
       // Milestone 5: My WebHub (supabase/migrations/0003_accounts.sql)

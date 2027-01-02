@@ -34,6 +34,16 @@ export type AppNotification = {
   createdAt: string;
 };
 
+/** A form the customer sent with their verified email (Milestone 7). No message text, only where it stands. */
+export type CustomerRequest = {
+  reference: string;
+  kind: "beta" | "project" | "support";
+  appSlug: string | null;
+  subject: string | null;
+  state: string; // pending, approved, declined, new, in_progress, replied, closed
+  createdAt: string;
+};
+
 export type Dashboard = {
   email: string;
   profile: Profile;
@@ -41,6 +51,7 @@ export type Dashboard = {
   alerts: string[]; // app slugs with release alerts on
   access: { slug: string; status: AccessStatus }[]; // set by the studio
   notifications: AppNotification[]; // newest first
+  requests: CustomerRequest[]; // newest first
 };
 
 export type AccountStore = {
@@ -155,7 +166,13 @@ function liveStore(supabase: SupabaseClient<Database>): AccountStore {
       );
 
       // Row-level security returns only this customer's rows, so no filters are needed.
-      const [profile, saved, alerts, access, notes] = await Promise.all([
+      // Requests match their VERIFIED email only (supabase/migrations/0004_requests.sql).
+      const requestsQuery = supabase
+        .from("webhub_requests")
+        .select("reference, kind, app_slug, subject, state, created_at")
+        .order("created_at", { ascending: false })
+        .limit(20);
+      const [profile, saved, alerts, access, notes, requests] = await Promise.all([
         supabase.from("webhub_profiles").select("display_name, calm_motion, product_news").eq("id", id).single(),
         supabase.from("webhub_saved_apps").select("app_slug").order("created_at"),
         supabase.from("webhub_release_alerts").select("app_slug"),
@@ -165,8 +182,11 @@ function liveStore(supabase: SupabaseClient<Database>): AccountStore {
           .select("id, title, body, link, read_at, created_at")
           .order("created_at", { ascending: false })
           .limit(20),
+        requestsQuery,
       ]);
       [profile, saved, alerts, access, notes].forEach((result) => check(result.error));
+      // Before the 0004 table is added, My WebHub still works and shows no requests.
+      if (!isMissingTable(requests.error)) check(requests.error);
 
       return {
         email,
@@ -186,6 +206,16 @@ function liveStore(supabase: SupabaseClient<Database>): AccountStore {
           read: row.read_at !== null,
           createdAt: row.created_at,
         })),
+        requests: requests.error
+          ? []
+          : (requests.data ?? []).map((row) => ({
+              reference: row.reference,
+              kind: row.kind,
+              appSlug: row.app_slug,
+              subject: row.subject,
+              state: row.state,
+              createdAt: row.created_at,
+            })),
       };
     },
 
@@ -260,13 +290,23 @@ function demoSeed(): Dashboard {
         createdAt: new Date(now - 26 * 3600_000).toISOString(),
       },
     ],
+    requests: [
+      {
+        reference: "WH-SAMPLE",
+        kind: "beta",
+        appSlug: "boreallis",
+        subject: null,
+        state: "pending",
+        createdAt: new Date(now - 3 * 3600_000).toISOString(),
+      },
+    ],
   };
 }
 
 function readDemo(): Dashboard {
   try {
     const raw = localStorage.getItem(DEMO_DATA);
-    if (raw) return JSON.parse(raw) as Dashboard;
+    if (raw) return { ...demoSeed(), ...(JSON.parse(raw) as Partial<Dashboard>) } as Dashboard; // older samples get the new parts
   } catch {
     // Broken or blocked storage: start fresh.
   }

@@ -25,6 +25,7 @@ export const mainNav: NavLink[] = [
 // Footer links, including the pages that open later milestones.
 export const footerNav: NavLink[] = [
   { label: "Start a project", href: "/start-a-project/" },
+  { label: "Get help", href: "/support/" },
   { label: "My WebHub", href: "/account/" },
   { label: "Store", href: "/store/" },
   { label: "About Nicolas", href: "/nicolas-zapater-lamadrid/" },

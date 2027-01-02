@@ -1,5 +1,5 @@
 // /start-a-project/: the client enquiry form.
-// Milestone 2 shows the finished look; Milestone 7 makes it send.
+// Milestone 7: it sends for real and gives back a reference number.
 
 import type { Metadata } from "next";
 import { EnquiryForm } from "./EnquiryForm";

@@ -29,10 +29,12 @@ Then open http://localhost:3000. No keys are needed: without Supabase settings, 
 - `src/lib/catalogue.ts` – reads the published app list from Supabase. `src/lib/catalogue-seed.ts` is the backup copy used without a database.
 - `src/app/api/revalidate-catalogue/` – refreshes app pages right after a publish.
 - `src/lib/supabase/` – the database connection and table types.
-- `supabase/migrations/` – the database. `0002_catalogue.sql` is the app catalogue, `0003_accounts.sql` is My WebHub. `0001_foundation.sql` is still a plan for the forms in Milestone 7.
+- `supabase/migrations/` – the database. `0002_catalogue.sql` is the app catalogue, `0003_accounts.sql` is My WebHub, `0004_requests.sql` is the forms.
 - `supabase/tests/` – checks you can paste into the Supabase SQL editor. They undo themselves.
 - `src/lib/account.ts` – everything My WebHub keeps for a signed-in customer, plus the preview's sample account. `src/lib/useAccount.ts` tells a page who is signed in.
 - `src/app/sign-in/` and `src/app/account/` – the sign-in page and My WebHub.
+- `public/boreallis.js` – Boreallis's chat widget. `src/components/BoreallisWidget.tsx` loads it; `src/app/api/agent/` is her brain; `src/lib/boreallis/facts.ts` is what she knows.
+- `src/components/forms/` – the beta request and support forms and the pieces all forms share. `src/lib/requests/rules.ts` holds the checks; `src/app/api/requests/` saves forms.
 
 ## The app catalogue (Milestone 4)
 
@@ -70,3 +72,15 @@ On previews, "Use a sample account" on `/sign-in/` shows My WebHub with pretend 
 ## Author
 
 Created by [Nicolas Zapater-Lamadrid](https://www.webhubapps.com/nicolas-zapater-lamadrid/), founder of WebHub Apps.
+
+## Boreallis and the forms (Milestone 7)
+
+Boreallis's chat (the widget from today's site) sits in the corner of every page except the Lounge. She answers through `/api/agent`, using the studio facts in `src/lib/boreallis/facts.ts` and the published catalogue, so publishing an app change also changes what she says. She needs `ANTHROPIC_API_KEY` in Vercel; without it she says she isn't connected and nothing is spent.
+
+The beta request, Start a project and Get help forms send to `/api/requests`, which checks them and saves them in Supabase. To switch them on:
+
+1. In the Supabase SQL editor of NickBot-1.0, run `supabase/migrations/0004_requests.sql` once.
+2. In Vercel, add the private server key from Supabase (Project Settings, API keys) to the project as `SUPABASE_SERVICE_ROLE_KEY`, for Production and Preview. Keep it secret: never put `NEXT_PUBLIC_` in front of it.
+3. Optional check: paste `supabase/tests/requests_privacy.sql` into the SQL editor. It should say "All request checks passed".
+
+To read requests until the Control Center arrives: the `webhub_requests` table in the Supabase dashboard. Change a request's `state` (for example `pending` to `approved`, or `new` to `replied`) and the customer sees it in My WebHub.
